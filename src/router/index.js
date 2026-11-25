@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 
 const SITE_NAME = '科技服务平台'
 
@@ -283,8 +283,11 @@ const legacyPathGuard = (to) => {
 }
 
 const router = createRouter({
-  // 自动读取 vite.config.js 的 base（/dxckc/），换目录部署时只改那一处
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // 自动读取 vite.config.js 的 base（/dxckc/），换目录部署时只改那一处；
+  // 单文件预览构建（vite.config.preview.js）使用 hash 路由，便于本地双击打开。
+  history: import.meta.env.VITE_PREVIEW_SINGLE === '1'
+    ? createWebHashHistory()
+    : createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior (to, from, savedPosition) {
     if (to.hash) return { el: to.hash, behavior: 'smooth' }
