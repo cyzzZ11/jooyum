@@ -268,8 +268,8 @@ const baseUrl = import.meta.env.BASE_URL
 const { isDark } = useTheme()
 
 const navItems = [
-  { id: 'service', label: '融资服务' },
-  { id: 'fund', label: '基金' },
+  { id: 'service', label: '金融服务' },
+  { id: 'fund', label: '投融资' },
   { id: 'bank', label: '银行' },
   { id: 'insurance', label: '保险' },
 ]

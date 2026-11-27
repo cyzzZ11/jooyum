@@ -413,7 +413,13 @@ a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; b
 }
 
 /* ===== Page Container ===== */
-.page { max-width: var(--max-wide); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+/* 排除根节点，并覆盖全局 .page 的 min-height:100vh，避免每个内容块被撑成一屏高 */
+.page:not(.page--sjkczcjs) {
+  max-width: var(--max-wide);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  min-height: 0;
+}
 
 /* ===== Top Bar ===== */
 .top-bar {
