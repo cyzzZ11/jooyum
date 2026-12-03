@@ -1,49 +1,7 @@
 <template>
-  <div class="page page--songjiang-employment-service">
-<!-- Top utility bar -->
-<div class="top-bar" role="navigation" aria-label="快捷链接">
-  <div class="container">
-    <span>松江区人力资源和社会保障局</span>
-    <ul class="top-bar-links">
-      <li><a href="https://rsj.sh.gov.cn" target="_blank" rel="noopener noreferrer">上海市人社局</a></li>
-      <li><a href="https://zwdt.sh.gov.cn" target="_blank" rel="noopener noreferrer">一网通办</a></li>
-      <li><a href="https://www.songjiang.gov.cn" target="_blank" rel="noopener noreferrer">松江区政府</a></li>
-      <li>咨询热线：12333</li>
-    </ul>
-  </div>
-</div>
-
-<!-- Sticky header -->
-<header class="site-header">
-  <div class="container">
-    <div class="header-inner">
-      <a href="#services" class="site-brand" aria-label="松江区就业服务中心首页">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1>松江区就业服务中心</h1>
-          <p>公共就业 · 一站式服务</p>
-        </div>
-      </a>
-      <button class="mobile-toggle" aria-label="展开导航菜单" aria-expanded="false" @click="toggleNav">☰</button>
-      <nav>
-        <ul class="main-nav" id="mainNav">
-          <li><a href="#services">就业服务</a></li>
-          <li><a href="#categories">服务分类</a></li>
-          <li><a href="#policy">政策资讯</a></li>
-          <li><a href="#guide">办事指引</a></li>
-          <li><a href="#contact">联系我们</a></li>
-        </ul>
-      </nav>
-    </div>
-  </div>
-</header>
+  <div class="page page--songjiang-employment-service" :class="{ 'theme-light': !isDark }">
+<!-- 右侧分区导航 -->
+<PageRail :sections="railSections" />
 
 <main>
 
@@ -405,11 +363,18 @@
 </template>
 
 <script setup>
-import { useNavToggle } from '@/composables/useNavToggle'
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
 
-const { toggleNav, closeNav } = useNavToggle()
-useSmoothScroll({ onNavigate: closeNav })
+const { isDark } = useTheme()
+
+const railSections = [
+  { id: 'services', label: '就业服务' },
+  { id: 'categories', label: '服务分类' },
+  { id: 'policy', label: '政策资讯' },
+  { id: 'guide', label: '办事指引' },
+  { id: 'contact', label: '联系我们' },
+]
 </script>
 
 <style scoped>
@@ -684,6 +649,7 @@ h1, h2, h3, h4 { margin: 0; line-height: var(--leading-tight); font-weight: 600;
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  min-width: 0;
 }
 .notice-tag {
   background: var(--color-signal);
@@ -698,6 +664,8 @@ h1, h2, h3, h4 { margin: 0; line-height: var(--leading-tight); font-weight: 600;
   display: flex;
   gap: var(--space-xl);
   overflow-x: auto;
+  min-width: 0;
+  flex: 1 1 auto;
   list-style: none;
   margin: 0;
   padding: 0;

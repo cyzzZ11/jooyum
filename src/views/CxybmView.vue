@@ -1,23 +1,7 @@
 <template>
-  <div class="page page--cxybm">
-<!-- 顶部导航 -->
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="#schools" class="site-logo" aria-label="产学研合作计划首页">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="6" fill="#1472B4"/>
-          <path d="M7 14h14M14 7v14M9 9l10 10M19 9L9 19" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-          <circle cx="14" cy="14" r="4" stroke="#fff" stroke-width="1.5"/>
-        </svg>
-        <span class="site-logo-text">产学研合作计划</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#schools">合作院校</a>
-        <a href="#directions">合作方向</a>
-        <button type="button" class="nav-cta" id="navRegisterBtn">立即报名</button>
-      </nav>
-    </div>
-  </header>
+  <div class="page page--cxybm" :class="{ 'theme-light': !isDark }">
+  <!-- 右侧分区导航 -->
+  <PageRail :sections="railSections" />
 
   <!-- 首屏 Hero -->
   <main>
@@ -325,15 +309,20 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue'
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
 
-useSmoothScroll({ excludeSelector: '.nav-cta' })
+const { isDark } = useTheme()
+
+const railSections = [
+  { id: 'schools', label: '合作院校' },
+  { id: 'directions', label: '合作方向' },
+]
 
 onMounted(() => {
   const modalOverlay = document.getElementById('modalOverlay')
   const openModalBtn = document.getElementById('openModalBtn')
   const closeModalBtn = document.getElementById('modalCloseBtn')
-  const navRegisterBtn = document.getElementById('navRegisterBtn')
   const registerForm = document.getElementById('registerForm')
   if (!modalOverlay) return
 
@@ -356,11 +345,6 @@ onMounted(() => {
 
   const onKeydown = (e) => {
     if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal()
-  }
-
-  const onNavRegister = (e) => {
-    e.preventDefault()
-    openModal()
   }
 
   const onSubmit = (e) => {
@@ -386,7 +370,6 @@ onMounted(() => {
 
   openModalBtn?.addEventListener('click', openModal)
   closeModalBtn?.addEventListener('click', closeModal)
-  navRegisterBtn?.addEventListener('click', onNavRegister)
   modalOverlay.addEventListener('click', onOverlayClick)
   document.addEventListener('keydown', onKeydown)
   registerForm?.addEventListener('submit', onSubmit)

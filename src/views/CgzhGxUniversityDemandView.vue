@@ -1,22 +1,7 @@
 <template>
-  <div class="page page--cgzh-gx-university-tech-demand">
-<!-- 导航 -->
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="logo" @click="switchView('list')">
-        <!-- <div class="logo-icon">Tx</div>
-        <span class="logo-text">TechXchange</span>
-        <span class="logo-badge">高校版</span> -->
-      </a>
-      <div class="nav-right">
-        <a class="nav-link active" id="nav-home" @click="switchView('list')">需求大厅</a>
-        <a href="#" class="nav-link">科研团队</a>
-        <a href="#" class="nav-link">企业合作</a>
-        <a href="#" class="nav-link">我的需求</a>
-        <a href="javascript:void(0);" class="nav-publish" @click="openModal()">+ 发布需求</a>
-      </div>
-    </div>
-  </nav>
+  <div class="page page--cgzh-gx-university-tech-demand" :class="{ 'theme-light': !isDark }">
+  <!-- 右侧分区导航（仅需求大厅视图显示） -->
+  <PageRail v-if="currentView === 'list'" :sections="railSections" />
 
   <!-- ==================== 视图1：需求列表 ==================== -->
   <div id="view-list" class="view active">
@@ -32,7 +17,7 @@
           <h1>高校发布科研需求<br><span style="font-size: 32px;">找到<em>产业合作伙伴</em></span></h1>
           <p class="hero-subtitle">面向高校科研团队与实验室，对接企业真实产业场景与资源，让科研成果走出实验室、落地产业端。</p>
           <div class="hero-actions">
-            <!-- <button class="hero-btn-primary">发布科研需求</button> -->
+            <button class="hero-btn-primary" @click="openModal()">发布科研需求</button>
             <button class="hero-btn-secondary">了解合作模式</button>
           </div>
         </div>
@@ -88,7 +73,7 @@
     <div class="content">
 
       <!-- 学科分类 -->
-      <div class="section-head">
+      <div class="section-head" id="disciplines">
         <h2 class="section-title">按学科浏览</h2>
         <div class="section-tabs">
           <button class="section-tab active">全部</button>
@@ -166,7 +151,7 @@
       </div>
 
       <!-- 最新需求 -->
-      <div style="margin-top: 48px;">
+      <div style="margin-top: 48px;" id="demands">
         <div class="section-head">
           <h2 class="section-title">最新科研需求</h2>
           <div class="section-tabs">
@@ -788,9 +773,21 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
+
+const { isDark } = useTheme()
+
+const currentView = ref('list')
+
+const railSections = [
+  { id: 'disciplines', label: '学科浏览' },
+  { id: 'demands', label: '最新科研需求' },
+]
 
 const switchView = (view) => {
+  currentView.value = view
   document.querySelectorAll('.view').forEach((el) => el.classList.remove('active'))
   document.getElementById('view-' + view)?.classList.add('active')
   window.scrollTo({ top: 0, behavior: 'smooth' })

@@ -1,30 +1,7 @@
 <template>
-  <div class="page page--sjqrcfw">
-<!-- Navigation -->
-<nav class="nav" id="topNav">
-  <div class="nav-inner">
-    <div class="nav-logo">
-      <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="14" cy="14" r="13" fill="#1976D2"/>
-        <path d="M14 6L20 10V18L14 22L8 18V10L14 6Z" fill="white" opacity="0.9"/>
-        <path d="M14 9L18 12V17L14 20L10 17V12L14 9Z" fill="#1976D2"/>
-        <circle cx="14" cy="14" r="3" fill="white"/>
-      </svg>
-      松江区人才服务网
-    </div>
-    <button class="mobile-menu-btn" @click="toggleNavLinks" aria-label="菜单">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#services" class="active">服务概览</a></li>
-      <li><a href="#housing">安居保障</a></li>
-      <li><a href="#employment">就业创业</a></li>
-      <li><a href="#talent">人才培育</a></li>
-      <li><a href="#contact">联系我们</a></li>
-      <li class="nav-cta"><a href="https://www.songjiang.gov.cn/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:8px 18px; font-size:13px;">松江区政府网</a></li>
-    </ul>
-  </div>
-</nav>
+  <div class="page page--sjqrcfw" :class="{ 'theme-light': !isDark }">
+<!-- 右侧分区导航 -->
+<PageRail :sections="railSections" />
 
 <!-- Hero -->
 <section class="hero" id="home">
@@ -550,11 +527,18 @@
 </template>
 
 <script setup>
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
 
-const toggleNavLinks = () => document.querySelector('.nav-links')?.classList.toggle('open')
+const { isDark } = useTheme()
 
-useSmoothScroll({ activeNavSelector: '.nav-links a' })
+const railSections = [
+  { id: 'services', label: '服务概览' },
+  { id: 'housing', label: '安居保障' },
+  { id: 'employment', label: '就业创业' },
+  { id: 'talent', label: '人才培育' },
+  { id: 'contact', label: '联系我们' },
+]
 </script>
 
 <style scoped>
@@ -736,7 +720,7 @@ button { cursor: pointer; font-family: inherit; }
 /* Feature cards */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
 }
 .feature-card {

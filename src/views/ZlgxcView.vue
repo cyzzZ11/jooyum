@@ -1,29 +1,7 @@
 <template>
-  <div class="page page--zlgxc">
-<!-- ═══ Header ═══ -->
-<header class="site-header">
-  <div class="container nav-inner">
-    <a href="#" class="logo" aria-label="专利共享池首页">
-      <span class="logo-icon">P</span>
-      <span>专利共享池</span>
-    </a>
-    <nav aria-label="主导航">
-      <ul class="nav-links">
-        <li><a href="#categories" class="active">技术分类</a></li>
-        <li><a href="#patents">专利大厅</a></li>
-        <li><a href="#stats">平台数据</a></li>
-        <li><a href="#process">共享流程</a></li>
-      </ul>
-    </nav>
-    <div class="nav-actions">
-      <button class="btn btn-outline">登录</button>
-      <button class="btn btn-primary">注册</button>
-    </div>
-    <button class="mobile-toggle" aria-label="展开菜单" @click="toggleNavDisplay">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </div>
-</header>
+  <div class="page page--zlgxc" :class="{ 'theme-light': !isDark }">
+<!-- 右侧分区导航 -->
+<PageRail :sections="railSections" />
 
 <!-- ═══ Hero ═══ -->
 <section class="hero">
@@ -427,14 +405,17 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue'
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
 
-useSmoothScroll()
+const { isDark } = useTheme()
 
-const toggleNavDisplay = () => {
-  const links = document.querySelector('.nav-links')
-  if (links) links.style.display = links.style.display === 'flex' ? 'none' : 'flex'
-}
+const railSections = [
+  { id: 'categories', label: '技术分类' },
+  { id: 'patents', label: '专利大厅' },
+  { id: 'stats', label: '平台数据' },
+  { id: 'process', label: '共享流程' },
+]
 
 onMounted(() => {
   document.querySelectorAll('.patent-tabs').forEach((tabGroup) => {

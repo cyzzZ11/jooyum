@@ -1,22 +1,9 @@
 <template>
-  <div class="page page--cgzh-gx-tech-demand-platform">
+  <div class="page page--cgzh-gx-tech-demand-platform" :class="{ 'theme-light': !isDark }">
 <div class="bg-decoration"></div>
 
-  <!-- 导航栏 -->
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a href="#" class="logo">
-        <div class="logo-icon">Tx</div>
-        <span class="logo-text">TechXchange</span>
-      </a>
-      <div class="nav-links">
-        <a href="#" class="nav-link">需求大厅</a>
-        <a href="#" class="nav-link">技术供给</a>
-        <a href="#" class="nav-link">合作案例</a>
-        <a href="#" class="nav-btn" @click="openModal()">发布需求</a>
-      </div>
-    </div>
-  </nav>
+  <!-- 右侧分区导航 -->
+  <PageRail :sections="railSections" />
 
   <!-- Hero -->
   <section class="hero">
@@ -69,7 +56,7 @@
   </div>
 
   <!-- 技术领域 -->
-  <section class="section">
+  <section id="fields" class="section">
     <div class="section-header">
       <h2 class="section-title">技术领域</h2>
       <a href="#" class="section-more">查看全部 →</a>
@@ -127,7 +114,7 @@
   </section>
 
   <!-- 最新需求 -->
-  <section class="section">
+  <section id="demands" class="section">
     <div class="section-header">
       <h2 class="section-title">最新技术需求</h2>
       <a href="#" class="section-more">查看全部 →</a>
@@ -357,6 +344,15 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
+
+const { isDark } = useTheme()
+
+const railSections = [
+  { id: 'fields', label: '技术领域' },
+  { id: 'demands', label: '最新需求' },
+]
 
 const switchView = (view) => {
   document.querySelectorAll('.view').forEach((el) => el.classList.remove('active'))

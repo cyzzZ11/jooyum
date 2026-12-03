@@ -1,15 +1,7 @@
 <template>
-  <div class="page page--sjkczcjs">
-<!-- Top Bar -->
-<div class="top-bar" role="banner">
-  <div class="page">
-    <span>上海市松江区 · 科技创新政策专题</span>
-    <nav class="top-bar-nav" aria-label="页面导航">
-      <a href="#part1">科创政策</a>
-      <a href="#part2">大学城科创源</a>
-    </nav>
-  </div>
-</div>
+  <div class="page page--sjkczcjs" :class="{ 'theme-light': !isDark }">
+<!-- 右侧分区导航 -->
+<PageRail :sections="railSections" />
 
 <!-- Hero -->
 <header class="hero">
@@ -353,9 +345,15 @@
 </template>
 
 <script setup>
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { useTheme } from '@/composables/useTheme'
+import PageRail from '@/components/PageRail.vue'
 
-useSmoothScroll()
+const { isDark } = useTheme()
+
+const railSections = [
+  { id: 'part1', label: '科创政策' },
+  { id: 'part2', label: '大学城科创源' },
+]
 </script>
 
 <style scoped>
