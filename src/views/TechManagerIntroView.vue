@@ -146,12 +146,8 @@
 <section id="roster">
   <div class="container">
     <div class="section-label">团队风采</div>
-    <h2 class="section-title">技术经理人名单</h2>
-    <p class="section-desc">汇聚高校、科研院所与产业一线的专业技术经理人，点击卡片查看详细履历与代表案例。</p>
-    <div class="roster-toolbar" id="rosterToolbar">
-      <button class="roster-filter-btn active" data-filter="all">全部</button>
-      <button v-for="f in managerFields" :key="f" class="roster-filter-btn" :data-filter="f">{{ f }}</button>
-    </div>
+    <h2 class="section-title">技术经理人团队</h2>
+    <p class="section-desc">汇聚成果转化、企业孵化、知识产权、数智化服务等领域的 7 家合作机构，点击卡片查看机构介绍与服务能力。</p>
     <div class="roster-grid" id="rosterGrid"></div>
   </div>
 </section>
@@ -160,11 +156,11 @@
 <div class="roster-modal-overlay" id="rosterModal">
   <div class="roster-modal" role="dialog" aria-modal="true">
     <button class="roster-modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <div class="roster-modal-cover" id="modalCover"></div>
     <div class="roster-modal-hero">
-      <div class="roster-modal-avatar" id="modalAvatar"></div>
       <div class="roster-modal-info">
+        <span class="roster-modal-type" id="modalType"></span>
         <h2 id="modalName"></h2>
-        <div class="modal-title" id="modalTitle"></div>
         <div class="modal-org" id="modalOrg"></div>
       </div>
     </div>
@@ -256,22 +252,21 @@
 <script setup>
 import { onBeforeUnmount, onMounted } from 'vue'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
-import { managers, managerFields, tagColors, defaultTagColor } from '@/data/managers'
+import { orgTeams } from '@/data/orgTeams'
 
 useSmoothScroll()
 
 onMounted(() => {
   const grid = document.getElementById('rosterGrid')
-  const toolbar = document.getElementById('rosterToolbar')
   const overlay = document.getElementById('rosterModal')
   const modalBody = document.getElementById('modalBody')
   const modalClose = document.getElementById('modalClose')
+  const modalCover = document.getElementById('modalCover')
   if (!grid) return
 
-  const tagHtml = (fields) => fields.map((f) => {
-    const c = tagColors[f] || defaultTagColor
-    return `<span class="roster-tag" style="background:${c.bg};color:${c.text}">${f}</span>`
-  }).join('')
+  const tagHtml = (tags) => tags
+    .map((t) => `<span class="roster-tag" style="background:#EEF4FB;color:#215A86">${t}</span>`)
+    .join('')
 
   // 动态插入的 DOM 不带 scoped 属性，需手动补上，否则组件内样式不生效
   const stampScope = (root) => {
@@ -283,118 +278,108 @@ onMounted(() => {
     root.querySelectorAll('*').forEach((node) => node.setAttribute(attr, ''))
   }
 
-  const openModal = (idx) => {
-    const m = managers[idx]
-    document.getElementById('modalAvatar').style.background = m.color
-    if (m.avatar) {
-      document.getElementById('modalAvatar').innerHTML = `<img src="${m.avatar}" alt="${m.name}">`
-      stampScope(document.getElementById('modalAvatar'))
-    } else {
-      document.getElementById('modalAvatar').textContent = m.initial
-    }
-    document.getElementById('modalName').textContent = m.name
-    document.getElementById('modalTitle').textContent = m.title
-    document.getElementById('modalOrg').textContent = m.org
+  // 锁定滚动：固定 body 并强制保留右侧滚动条，避免打开/关闭时滚动条闪烁与页面错位
+  let lockedY = 0
+  const lockScroll = () => {
+    lockedY = window.scrollY
+    document.documentElement.style.overflowY = 'scroll'
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${lockedY}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
+    document.body.style.width = '100%'
+  }
+  const unlockScroll = () => {
+    document.body.style.position = ''
+    document.body.style.top = ''
+    document.body.style.left = ''
+    document.body.style.right = ''
+    document.body.style.width = ''
+    document.documentElement.style.overflowY = ''
+    window.scrollTo(0, lockedY)
+  }
 
-    const c = (f) => tagColors[f] || defaultTagColor
+  const openModal = (idx) => {
+    const org = orgTeams[idx]
+    modalCover.style.background = org.color
+    modalCover.innerHTML = org.cover
+      ? `<img src="${org.cover}" alt="${org.name}">`
+      : `<span class="modal-cover-initial">${org.initial}</span>`
+    document.getElementById('modalType').textContent = org.type
+    document.getElementById('modalName').textContent = org.name
+    document.getElementById('modalOrg').textContent = org.short || ''
+
     modalBody.innerHTML = `
       <div class="modal-section">
-        <div class="modal-section-label">个人简介</div>
-        <p>${m.bio}</p>
+        <div class="modal-section-label">机构简介</div>
+        ${org.intro.map((p) => `<p>${p}</p>`).join('')}
       </div>
-      ${m.stats ? `
       <div class="modal-section">
-        <div class="modal-section-label">核心数据</div>
+        <div class="modal-section-label">关键数据</div>
         <div class="modal-stats">
-          <div class="modal-stat-item"><div class="modal-stat-value">${m.stats.projects}</div><div class="modal-stat-label">服务项目</div></div>
-          <div class="modal-stat-item"><div class="modal-stat-value">${m.stats.years}年</div><div class="modal-stat-label">从业年限</div></div>
-          <div class="modal-stat-item"><div class="modal-stat-value">${m.stats.amount}</div><div class="modal-stat-label">促成交易额</div></div>
+          ${org.highlights.map((h) => `<div class="modal-stat-item"><div class="modal-stat-value">${h.value}</div><div class="modal-stat-label">${h.label}</div></div>`).join('')}
         </div>
-      </div>` : ''}
-      ${m.fields.length ? `
+      </div>
       <div class="modal-section">
-        <div class="modal-section-label">专业领域</div>
-        <div class="modal-tags">${m.fields.map((f) => `<span class="modal-tag" style="background:${c(f).bg};color:${c(f).text}">${f}</span>`).join('')}</div>
-      </div>` : ''}
-      ${m.achievements.length ? `
+        <div class="modal-section-label">服务领域</div>
+        <div class="modal-tags">${org.tags.map((t) => `<span class="modal-tag" style="background:#EEF4FB;color:#215A86">${t}</span>`).join('')}</div>
+      </div>
+      ${org.photos.length ? `
       <div class="modal-section">
-        <div class="modal-section-label">主要成就</div>
-        <ul>${m.achievements.map((a) => `<li>${a}</li>`).join('')}</ul>
-      </div>` : ''}
-      ${m.cases.length ? `
-      <div class="modal-section">
-        <div class="modal-section-label">代表案例</div>
-        <ul>${m.cases.map((item) => `<li>${item}</li>`).join('')}</ul>
+        <div class="modal-section-label">实景照片</div>
+        <div class="modal-gallery">${org.photos.map((src) => `<img src="${src}" alt="${org.name}实景" loading="lazy">`).join('')}</div>
       </div>` : ''}
     `
     stampScope(modalBody)
+    stampScope(modalCover)
     overlay.classList.add('visible')
-    document.body.style.overflow = 'hidden'
+    lockScroll()
   }
 
   const closeModal = () => {
     overlay.classList.remove('visible')
-    document.body.style.overflow = ''
+    unlockScroll()
   }
 
-  const renderCards = (filter) => {
-    grid.innerHTML = ''
-    const filtered = filter === 'all' ? managers : managers.filter((m) => m.title === filter || m.fields.includes(filter))
-    filtered.forEach((m) => {
-      const idx = managers.indexOf(m)
-      const card = document.createElement('div')
-      card.className = 'roster-card'
-      card.setAttribute('data-index', String(idx))
-      card.setAttribute('tabindex', '0')
-      card.setAttribute('role', 'button')
-      card.setAttribute('aria-label', '查看' + m.name + '详情')
+  orgTeams.forEach((org, idx) => {
+    const card = document.createElement('div')
+    card.className = 'roster-card'
+    card.setAttribute('data-index', String(idx))
+    card.setAttribute('tabindex', '0')
+    card.setAttribute('role', 'button')
+    card.setAttribute('aria-label', '查看' + org.name + '详情')
 
-      card.innerHTML = `
-        <div class="roster-card-header">
-          <div class="roster-avatar" style="background:${m.color}">${m.avatar ? `<img src="${m.avatar}" alt="${m.name}" loading="lazy">` : m.initial}</div>
-          <div>
-            <div class="roster-name">${m.name}</div>
-            <div class="roster-title">${m.title}</div>
-          </div>
-        </div>
-        ${(m.education || m.politics) ? `<div class="roster-meta">
-          ${m.education ? `<span><em>学历</em>${m.education}</span>` : ''}
-          ${m.politics ? `<span><em>政治身份</em>${m.politics}</span>` : ''}
-        </div>` : ''}
-        ${m.org ? `<div class="roster-org"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v14m6-14v14m6-14v14m6-14v14M3 7l9-4 9 4"/></svg>${m.org}</div>` : ''}
-        ${m.fields.length ? `<div class="roster-tags">${tagHtml(m.fields)}</div>` : ''}
+    card.innerHTML = `
+      <div class="roster-cover" style="background:${org.color}">
+        ${org.cover ? `<img src="${org.cover}" alt="${org.name}" loading="lazy">` : `<span class="roster-cover-initial">${org.initial}</span>`}
+        <span class="roster-type">${org.type}</span>
+      </div>
+      <div class="roster-body">
+        <div class="roster-name">${org.name}</div>
+        ${org.short ? `<div class="roster-org">${org.short}</div>` : ''}
+        <p class="roster-summary">${org.summary}</p>
+        <div class="roster-tags">${tagHtml(org.tags)}</div>
         <div class="roster-card-action">查看详情<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
-      `
-      stampScope(card)
-      card.addEventListener('click', () => openModal(idx))
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openModal(idx) })
-      grid.appendChild(card)
-    })
-  }
-
-  const onToolbarClick = (e) => {
-    const btn = e.target.closest('.roster-filter-btn')
-    if (!btn) return
-    document.querySelectorAll('.roster-filter-btn').forEach((b) => b.classList.remove('active'))
-    btn.classList.add('active')
-    renderCards(btn.dataset.filter)
-  }
+      </div>
+    `
+    stampScope(card)
+    card.addEventListener('click', () => openModal(idx))
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openModal(idx) })
+    grid.appendChild(card)
+  })
 
   const onOverlayClick = (e) => { if (e.target === overlay) closeModal() }
   const onKeydown = (e) => { if (e.key === 'Escape') closeModal() }
 
-  renderCards('all')
-  toolbar.addEventListener('click', onToolbarClick)
   modalClose.addEventListener('click', closeModal)
   overlay.addEventListener('click', onOverlayClick)
   document.addEventListener('keydown', onKeydown)
 
   onBeforeUnmount(() => {
-    toolbar.removeEventListener('click', onToolbarClick)
     modalClose.removeEventListener('click', closeModal)
     overlay.removeEventListener('click', onOverlayClick)
     document.removeEventListener('keydown', onKeydown)
-    document.body.style.overflow = ''
+    unlockScroll()
   })
 })
 </script>
@@ -674,11 +659,59 @@ section + section { border-top: 1px solid var(--color-rule); }
   background: var(--color-surface-solid);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-md);
-  padding: 24px 20px;
+  padding: 0;
   box-shadow: var(--shadow-soft);
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   position: relative;
+  overflow: hidden;
+}
+.roster-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.roster-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.roster-cover-initial {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 2px;
+}
+.roster-type {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(8, 25, 45, 0.62);
+  color: #fff;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(4px);
+}
+.roster-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+.roster-summary {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+  margin: 8px 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .roster-card:hover {
@@ -814,6 +847,49 @@ section + section { border-top: 1px solid var(--color-rule); }
 }
 .roster-modal-overlay.visible .roster-modal {
   transform: translateY(0) scale(1);
+}
+.roster-modal-cover {
+  position: relative;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-primary-deep);
+}
+.roster-modal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.modal-cover-initial {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 3px;
+}
+.roster-modal-type {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: #fff;
+  background: var(--color-primary);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.roster-modal-body .modal-section p + p { margin-top: 8px; }
+.modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.modal-gallery img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
 }
 .roster-modal-hero {
   padding: 32px 32px 24px;

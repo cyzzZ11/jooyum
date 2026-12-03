@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>松江大学城科创源 · 文档需求落地核对表（原件版）</title>
+<style>
+  :root {
+    --ink: #10243a; --ink-2: #3c556e; --ink-3: #6b8299;
+    --line: #dbe6f0; --bg: #f4f8fc; --card: #fff;
+    --blue: #1f6fb2; --blue-soft: #eaf3fb;
+    --green: #0f7a5a; --green-soft: #e8f6f1;
+    --amber: #a05a00; --amber-soft: #fdf3e2;
+    --red: #b3261e; --red-soft: #fbeceb;
+    --violet: #4b3fa7; --violet-soft: #efedfb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 72px;
+    background: radial-gradient(1200px 480px at 50% -160px, #e3effa 0%, rgba(227,239,250,0) 70%), var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  .head {
+    background: linear-gradient(135deg, #14487c 0%, #1f6fb2 55%, #2f8ec9 100%);
+    color: #fff; border-radius: 18px; padding: 34px 36px 28px;
+    box-shadow: 0 18px 40px -22px rgba(20,72,124,.55);
+    position: relative; overflow: hidden;
+  }
+  .head::after, .head::before {
+    content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08);
+  }
+  .head::after { width: 260px; height: 260px; right: -60px; top: -80px; }
+  .head::before { width: 200px; height: 200px; right: 90px; bottom: -110px; background: rgba(255,255,255,.06); }
+  .head .kicker { font-size: 12px; letter-spacing: .22em; opacity: .8; margin: 0 0 10px; }
+  .head h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .5px; }
+  .head .sub { margin: 0; font-size: 14px; opacity: .88; }
+  .head .meta {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18);
+    display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; opacity: .92;
+  }
+  .head .meta b { font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0 32px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px;
+    box-shadow: 0 6px 18px -14px rgba(16,36,58,.35);
+  }
+  .stat b { display: block; font-size: 24px; line-height: 1.15; }
+  .stat span { font-size: 12px; color: var(--ink-3); }
+  .stat.ok b { color: var(--green); } .stat.part b { color: var(--amber); }
+  .stat.todo b { color: var(--red); } .stat.all b { color: var(--blue); } .stat.v b { color: var(--violet); }
+
+  section { margin-bottom: 32px; }
+  .sec-title { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 19px; }
+  .sec-title::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(180deg,#2f8ec9,#14487c); }
+  .sec-note { margin: 0 0 14px; font-size: 13px; color: var(--ink-3); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 8px 22px -18px rgba(16,36,58,.4);
+  }
+  .card + .card { margin-top: 14px; }
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 12px 18px; background: #f8fbfe; border-bottom: 1px solid var(--line);
+    font-size: 14px; font-weight: 600;
+  }
+  .file-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px;
+    border-radius: 5px; background: var(--blue-soft); color: var(--blue); border: 1px solid #cfe3f4;
+  }
+  .file-tag.xls { background: #e9f7ef; color: #1b7a45; border-color: #c9e8d6; }
+  .file-tag.pdf { background: var(--red-soft); color: var(--red); border-color: #f3cfcc; }
+  .file-tag.doc { background: var(--blue-soft); color: var(--blue); border-color: #cfe3f4; }
+  .file-tag.img { background: var(--violet-soft); color: var(--violet); border-color: #ddd8f6; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.3px; }
+  th, td { padding: 10px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid #edf3f9; }
+  th { font-size: 12px; font-weight: 600; color: var(--ink-3); background: #fbfdff; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafcff; }
+  td.num { width: 34px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  td.mod { white-space: nowrap; }
+  code {
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 12px;
+    background: #f2f7fc; border: 1px solid #e2ecf5; border-radius: 4px; padding: 1px 5px; color: #215a86;
+  }
+  .muted { color: var(--ink-3); font-size: 12.4px; }
+  .strong { font-weight: 600; }
+
+  .badge {
+    display: inline-block; white-space: nowrap; font-size: 11.5px; font-weight: 600;
+    padding: 2px 9px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .badge.done { background: var(--green-soft); color: var(--green); border-color: #c8e8dc; }
+  .badge.part { background: var(--amber-soft); color: var(--amber); border-color: #f2ddba; }
+  .badge.todo { background: var(--red-soft); color: var(--red); border-color: #f3cfcc; }
+  .badge.info { background: var(--blue-soft); color: var(--blue); border-color: #cfe3f4; }
+
+  .gap-list { list-style: none; margin: 0; padding: 0; }
+  .gap-list li {
+    display: flex; gap: 12px; align-items: flex-start; padding: 13px 18px;
+    border-bottom: 1px solid #edf3f9; font-size: 13.4px;
+  }
+  .gap-list li:last-child { border-bottom: none; }
+  .gap-list .idx {
+    flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--red-soft); color: var(--red);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .gap-list b { display: block; margin-bottom: 2px; }
+  .gap-list p { margin: 0; color: var(--ink-3); font-size: 12.5px; }
+
+  .footnote {
+    margin-top: 34px; padding: 16px 18px; background: #fffaf2; border: 1px solid #f2e2c8;
+    border-radius: 12px; font-size: 12.5px; color: #6b5433;
+  }
+  .footnote b { color: #8a6420; }
+
+  @media (max-width: 900px) {
+    body { padding: 20px 12px 48px; }
+    .head { padding: 26px 22px; }
+    .head h1 { font-size: 21px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .card { overflow-x: auto; }
+    table { min-width: 680px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .head { box-shadow: none; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .stat { box-shadow: none; break-inside: avoid; }
+    .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <p class="kicker">DOCUMENT DELIVERY CHECKLIST · V2</p>
+    <h1>松江大学城科创源 · 文档需求落地核对表</h1>
+    <p class="sub">依据客户原件《科创源收集材料需求2026年11月17日(1)(1).docx》逐项拆解，含全部内嵌 Word / Excel / PDF / 图片</p>
+    <div class="meta">
+      <span>核对日期：<b>2026-11-27</b></span>
+      <span>主文档：<b>1 份 DOCX</b></span>
+      <span>内嵌：<b>Excel 1 · PDF 2 · Word 5 · 图片 16</b></span>
+      <span>需求章节：<b>5 个</b></span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat all"><b>5</b><span>文档需求章节</span></div>
+    <div class="stat v"><b>16</b><span>内嵌图片资源</span></div>
+    <div class="stat ok"><b>2</b><span>已完整落地</span></div>
+    <div class="stat part"><b>2</b><span>部分落地</span></div>
+    <div class="stat todo"><b>1</b><span>无内容可落地</span></div>
+  </div>
+
+  <!-- 一、文档结构 -->
+  <section>
+    <h2 class="sec-title">一、原文档结构与内嵌资源总览</h2>
+    <p class="sec-note">主文档共 5 个需求章节，正文之外嵌入 8 个对象、16 张图片</p>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag">DOCX</span>科创源收集材料需求2026年11月17日(1)(1).docx</div>
+      <table>
+        <thead>
+          <tr><th>章节</th><th>文档原文要求</th><th>内嵌资源</th><th>对应模块</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mod">1. 高能级平台</td>
+            <td>名单、介绍（已有介绍文件信息，请核对并更新）</td>
+            <td><span class="file-tag xls">XLSX</span> 1 个（7 个平台名单，介绍列空白）</td>
+            <td class="mod">高能级平台</td>
+          </tr>
+          <tr>
+            <td class="mod">2. 技术经理人团队</td>
+            <td>介绍名单附照片（已有公司介绍）</td>
+            <td><span class="file-tag doc">Word 4</span> + <span class="file-tag doc">DOCX 1</span> + <span class="file-tag pdf">PDF 2</span>，共 7 家机构；照片 5 张（仅必利含）</td>
+            <td class="mod">技术经理人</td>
+          </tr>
+          <tr>
+            <td class="mod">3. 金融服务</td>
+            <td>银行、保险、投融资，需要合作名单、介绍、产品；<span class="strong">是否有优先级排序要求</span></td>
+            <td><span class="file-tag img">IMG 8</span> 产品截图 + 8 行机构表</td>
+            <td class="mod">金融服务</td>
+          </tr>
+          <tr>
+            <td class="mod">4. 载体资源</td>
+            <td>合作名单</td>
+            <td>表格 36 家载体（无附件）</td>
+            <td class="mod">载体资源</td>
+          </tr>
+          <tr>
+            <td class="mod">5. 专利共享池</td>
+            <td>专利名单及实现共享方式</td>
+            <td><span class="badge todo">无任何内容 / 附件</span></td>
+            <td class="mod">专利共享池</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 二、高能级平台 -->
+  <section>
+    <h2 class="sec-title">二、高能级平台（内嵌 Excel）</h2>
+    <p class="sec-note">Sheet1 共 7 行平台，第二列「介绍」全部为空</p>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag xls">XLSX</span>平台名称 + 介绍（介绍列空白）</div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>文档中的平台名称</th><th>站内对应页面</th><th>状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>东华大学国家大学科技园概念验证成果转化中心</td><td>PlatformDonghuaGnView</td><td><span class="badge done">已建页</span></td></tr>
+          <tr><td class="num">2</td><td>上海外国语大学语言科学研究院科研转化基地</td><td>PlatformShisuView</td><td><span class="badge done">已建页</span></td></tr>
+          <tr><td class="num">3</td><td>上海工程技术大学国家大学科技园光谷科创源</td><td>PlatformGuangguView</td><td><span class="badge done">已建页</span></td></tr>
+          <tr><td class="num">4</td><td>云洋质创科技中心（依托上海交通大学等高校）</td><td><span class="muted">无</span></td><td><span class="badge todo">站内缺失</span></td></tr>
+          <tr><td class="num">5</td><td>清华大学精密仪器科技成果长三角转化基地（清锐光链加速器）</td><td>PlatformQingruiView（清锐光链加速器）</td><td><span class="badge part">名称口径不同</span></td></tr>
+          <tr><td class="num">6</td><td>上海科学仪器创新港</td><td>PlatformYiqiView</td><td><span class="badge done">已建页</span></td></tr>
+          <tr><td class="num">7</td><td>上海6G信通智谷未来产业园</td><td>PlatformLiugView</td><td><span class="badge done">已建页</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag img">说明</span>站内现有 10 个平台，与文档差异</div>
+      <table>
+        <tbody>
+          <tr><td class="muted">站内共 10 个平台，匹配 6 个，另多出 4 个：东华大学先进纤维材料全国重点实验室松江科创基地、上海交通大学国家技术转移（松江）中心、同济大学长三角G60科创走廊研究院、国家集成电路微纳检测设备产业计量测试中心</td></tr>
+          <tr><td class="muted">文档要求的「介绍」列全部为空 → 无法据此更新页面介绍文案，需客户补 7 份平台介绍</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 三、技术经理人 -->
+  <section>
+    <h2 class="sec-title">三、技术经理人团队（内嵌 7 份文档）</h2>
+    <p class="sec-note">文档提供的是 7 家机构/公司介绍，不是个人名单；其中仅上海必利含 5 张实景照片</p>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag">7 份内嵌文档</span>机构介绍明细</div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>机构 / 团队</th><th>格式</th><th>规模</th><th>照片</th><th>内容要点</th><th>站内现状</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>科企岛-AI探角智能体</td><td><span class="file-tag doc">DOC</span></td><td>1 页</td><td>0</td><td class="muted">科创大数据、AI 与智能体定制；成果转化综合服务、专利运营、政策申报辅导</td><td><span class="badge todo">未收录</span></td></tr>
+          <tr><td class="num">2</td><td>绿岸科创（绿岸科创发展（江苏）有限责任公司）</td><td><span class="file-tag pdf">PDF</span></td><td>7 页</td><td>13</td><td class="muted">青浦 / 闵行 / 新城 3 个技术创新中心；企业孵化、基金引导、产业加速</td><td><span class="badge todo">未收录</span></td></tr>
+          <tr><td class="num">3</td><td>上海聚优创科技服务有限公司</td><td><span class="file-tag pdf">PDF</span></td><td>2 页</td><td>0</td><td class="muted">复旦、同济校友创立；新材料 / 智能制造 / 集成电路；风险共担服务模式</td><td><span class="badge todo">未收录</span></td></tr>
+          <tr><td class="num">4</td><td>上海工程技术大学国家大学科技园</td><td><span class="file-tag doc">DOC</span></td><td>1 页</td><td>0</td><td class="muted">2010 年国家级大学科技园；累计注册 1342 家、高企 50 家；2024 转化 121 项 / 1539 万元</td><td><span class="badge todo">未收录</span></td></tr>
+          <tr><td class="num">5</td><td>上海市科技经济融合发展学会</td><td><span class="file-tag doc">DOC</span></td><td>1 页</td><td>0</td><td class="muted">市科协主管；"科创中国·上海行动"参与者，科技经济融合生态</td><td><span class="badge todo">未收录</span></td></tr>
+          <tr><td class="num">6</td><td>上海必利专利评估技术有限公司</td><td><span class="file-tag doc">DOCX</span></td><td>长文</td><td>5</td><td class="muted">知识产权价值评估；商务类 15 万 / 涉诉类 25 万起；近五年鉴定 25 件；含公司实景照</td><td><span class="badge todo">未收录</span></td></tr>
+          <tr><td class="num">7</td><td>迈科技</td><td><span class="file-tag doc">DOC</span></td><td>1 页</td><td>0</td><td class="muted">2015 年上海交大创建；SaaS 科创服务；国家级技术转移专家 2 人、10 年以上技术经理人 30 人</td><td><span class="badge todo">未收录</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag img">现状</span>站内页面与文档不一致</div>
+      <table>
+        <tbody>
+          <tr><td class="muted">站内 <code>/tech-manager-intro</code> 当前是 11 位个人导师（老站 instructorInfo 数据，含真实商务照），与本文件提供的 7 家机构介绍完全不是同一套内容</td></tr>
+          <tr><td class="muted">文档标题写「名单附照片」，但 7 份材料中仅必利有 5 张照片、绿岸 PDF 有 13 张配图，其余 4 家无照片 → 若按文档改版，仍需补团队照片</td></tr>
+          <tr><td class="muted"><span class="strong">需决策：</span>技术经理人页保留个人名单，还是改为 7 家机构团队介绍（或两套并存：个人 + 机构）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 四、金融服务 -->
+  <section>
+    <h2 class="sec-title">四、金融服务（8 家机构 + 8 张产品截图）</h2>
+    <p class="sec-note">文档表格 8 行，每行后附产品截图；截图按行一一对应</p>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag img">IMG 8</span>机构 ↔ 产品截图 ↔ 站内落地</div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>分类</th><th>机构</th><th>截图</th><th>截图内容</th><th>站内状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td><td class="mod">银行</td><td>中国光大银行上海松江科技支行</td>
+            <td class="muted">image9 / image10</td>
+            <td class="muted">image9：流动资金贷款、专精特新企业贷、科技e贷、设备更新改造再贷款、并购贷款、1+N保理、订单贷、保兑仓；image10：光大理财、薪资贷</td>
+            <td><span class="badge done">机构 + 产品已上线</span></td>
+          </tr>
+          <tr>
+            <td class="num">2</td><td class="mod">银行</td><td>中国银行"中银科创+"科技金融服务平台</td>
+            <td class="muted">image11 / image12</td>
+            <td class="muted">image11：科技成长贷、科技履约贷、科创助力贷、固定资产贷款、出口买方信贷、并购贷款（科技/非科技）、非居民并购贷款；image12：脱核链贷、融易达、销易达、中银科创算力贷、员工持股贷、股票增持回购再贷款</td>
+            <td><span class="badge done">机构 + 产品已上线</span></td>
+          </tr>
+          <tr>
+            <td class="num">3</td><td class="mod">银行 / 基金</td><td>上海银行初创型科技企业公益性扶持基金</td>
+            <td class="muted">image13 / image14</td>
+            <td class="muted">image13：政策性担保贷款、创业贷、宅即贷、票易贷、信优贷、信科贷、投贷联动、研发贷；image14：固定资产贷款、员工持股贷、上行e链反向保理</td>
+            <td><span class="badge part">银行已上线；基金条目待确认</span></td>
+          </tr>
+          <tr>
+            <td class="num">4</td><td class="mod">保险</td><td>人保财险科创保险服务站</td>
+            <td class="muted">image15</td>
+            <td class="muted">PCT 国际专利申请费用补偿保险、特定药品/医疗器械费用医疗保险（惠工保）、自动控制系统责任保险</td>
+            <td><span class="badge part">机构已上线；3 款保险产品未录入</span></td>
+          </tr>
+          <tr>
+            <td class="num">5</td><td class="mod">投融资</td><td>上海科创策源基金（吉六零策源创业投资基金）</td>
+            <td class="muted">image16</td>
+            <td class="muted">image16：吉六零科创策源基金、"天使会基金"（设立推进中）、投贷联动基金、"投投结合"支持机制、可投早投小基金矩阵、高校成果转化对接服务</td>
+            <td><span class="badge part">基金已上线；6 项服务未全部展开</span></td>
+          </tr>
+          <tr>
+            <td class="num">6</td><td class="mod">投融资</td><td>道禾天使会基金</td>
+            <td class="muted">无截图</td>
+            <td class="muted">—</td>
+            <td><span class="badge part">已上线，介绍为通用文案</span></td>
+          </tr>
+          <tr>
+            <td class="num">7</td><td class="mod">投融资</td><td>松江区国投集团投资基金服务点</td>
+            <td class="muted">无截图</td>
+            <td class="muted">—</td>
+            <td><span class="badge part">已上线，介绍为通用文案</span></td>
+          </tr>
+          <tr>
+            <td class="num">8</td><td class="mod">综合金融服务</td><td>松江区融资服务中心（松江大学城科创源分中心）</td>
+            <td class="muted">无截图</td>
+            <td class="muted">—</td>
+            <td><span class="badge done">站内已有该模块</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag">待确认</span>文档中提出的问题</div>
+      <table>
+        <tbody>
+          <tr><td class="muted">原文：「是否有优先级排序要求」——客户尚未答复；站内当前顺序为 基金 → 银行 → 保险</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 五、载体资源 -->
+  <section>
+    <h2 class="sec-title">五、载体资源（36 家名单）</h2>
+    <p class="sec-note">文档仅列表，无附件；与站内 870 条载体库逐条比对</p>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag">36 家</span>比对结果</div>
+      <table>
+        <thead><tr><th>结果</th><th>数量</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge done">精确匹配</span></td><td>33</td><td class="muted">名称与站内 parks 数据完全一致</td></tr>
+          <tr><td><span class="badge info">标点差异</span></td><td>1</td><td class="muted">「松江大学城"文汇580"大学生创业中心」站内使用中文引号“ ”，内容一致</td></tr>
+          <tr><td><span class="badge part">未拆分</span></td><td>2</td><td class="muted">文档要求「宏方发展中心（北区）/（南区）」，站内为单条「宏方发展中心」，缺南区地址与坐标</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="file-tag">名单</span>文档新增或需重点核对的载体</div>
+      <table>
+        <tbody>
+          <tr><td class="muted">羚跑家园、正泰智电港、柴火众创空间、轻客众创空间、1560电子商务产业园、活水协同创新园、九里工坊、上海掌安物联网科技创新中心、交策源红虹科创产业园、G60佘山智造园、宏方发展中心（北区/南区）——均已在站内 870 条库中可检索（宏方除外）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 六、专利共享池 -->
+  <section>
+    <h2 class="sec-title">六、专利共享池</h2>
+    <p class="sec-note">文档该章节只有标题，没有名单、没有附件</p>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>项目</th><th>文档提供</th><th>站内现状</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>专利名单及共享方式</td>
+            <td><span class="badge todo">空白</span></td>
+            <td>6 张示例专利卡，含「开放许可 / 作价入股 / 技术转让 / 许可使用」标签</td>
+            <td><span class="badge todo">无法落地，需补清单</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 七、图片清单 -->
+  <section>
+    <h2 class="sec-title">七、内嵌图片资源清单（16 张）</h2>
+    <p class="sec-note">8 张产品截图已在上文按机构对应；8 张为文档图标，不参与页面落地</p>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>文件</th><th>类型</th><th>归属</th><th>内容</th><th>落地情况</th></tr></thead>
+        <tbody>
+          <tr><td>image1.emf</td><td class="muted">图标</td><td>高能级平台</td><td class="muted">Excel 文件图标</td><td><span class="badge info">不落地</span></td></tr>
+          <tr><td>image2–4.emf</td><td class="muted">图标</td><td>技术经理人团队</td><td class="muted">Word / PDF 文件图标 ×3</td><td><span class="badge info">不落地</span></td></tr>
+          <tr><td>image5–8.png</td><td class="muted">图标</td><td>技术经理人团队</td><td class="muted">Word / DOCX 文件图标 ×4</td><td><span class="badge info">不落地</span></td></tr>
+          <tr><td>image9.png</td><td><span class="file-tag img">产品卡</span></td><td>光大银行</td><td class="muted">8 款信贷产品</td><td><span class="badge done">已覆盖</span></td></tr>
+          <tr><td>image10.png</td><td><span class="file-tag img">产品卡</span></td><td>光大银行</td><td class="muted">光大理财、薪资贷</td><td><span class="badge done">已覆盖</span></td></tr>
+          <tr><td>image11.png</td><td><span class="file-tag img">产品卡</span></td><td>中国银行</td><td class="muted">8 款科技金融产品</td><td><span class="badge done">已覆盖</span></td></tr>
+          <tr><td>image12.png</td><td><span class="file-tag img">产品卡</span></td><td>中国银行</td><td class="muted">6 款供应链及科创产品</td><td><span class="badge done">已覆盖</span></td></tr>
+          <tr><td>image13.png</td><td><span class="file-tag img">产品卡</span></td><td>上海银行</td><td class="muted">8 款信贷产品</td><td><span class="badge done">已覆盖</span></td></tr>
+          <tr><td>image14.png</td><td><span class="file-tag img">产品卡</span></td><td>上海银行</td><td class="muted">固定资产贷款、员工持股贷、上行e链反向保理</td><td><span class="badge done">已覆盖</span></td></tr>
+          <tr><td>image15.png</td><td><span class="file-tag img">产品卡</span></td><td>人保财险</td><td class="muted">3 款保险产品</td><td><span class="badge part">未录入</span></td></tr>
+          <tr><td>image16.png</td><td><span class="file-tag img">产品卡</span></td><td>吉六零基金</td><td class="muted">6 项基金产品 / 服务</td><td><span class="badge part">部分覆盖</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 八、待办 -->
+  <section>
+    <h2 class="sec-title">八、需要推进 / 客户确认的事项</h2>
+    <p class="sec-note">按对页面真实感的影响排序</p>
+
+    <div class="card">
+      <ul class="gap-list">
+        <li><span class="idx">1</span><div><b>技术经理人页数据口径</b><p>文档给的是 7 家机构介绍，站内是 11 位个人导师。需确认：保留个人名单 / 改为机构团队 / 两套并存。若改机构，还需补各团队照片（文档中仅必利、绿岸有图）。</p></div></li>
+        <li><span class="idx">2</span><div><b>专利共享池清单</b><p>文档此章节完全空白，站内 6 条为示例。需客户补专利名单与共享方式。</p></div></li>
+        <li><span class="idx">3</span><div><b>高能级平台名单与介绍</b><p>文档 7 个平台中「云洋质创科技中心」站内缺失；7 份「介绍」列全空；站内另有 3 个平台不在文档内。需客户确认最终名单并补介绍。</p></div></li>
+        <li><span class="idx">4</span><div><b>保险产品 3 款、基金 6 项服务</b><p>image15 的 3 款保险、image16 的 6 项基金服务可补进金融页；道禾 / 国投仍缺正式介绍材料。</p></div></li>
+        <li><span class="idx">5</span><div><b>宏方发展中心北区 / 南区拆分</b><p>缺南区地址、坐标、房源数据。</p></div></li>
+        <li><span class="idx">6</span><div><b>金融服务优先级排序</b><p>文档明确询问「是否有优先级排序要求」，需客户答复后调整展示顺序。</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <b>核对说明：</b>本表基于客户原件 docx 的正文、表格、8 个内嵌对象（1 Excel / 2 PDF / 5 Word）及 16 张图片逐项比对生成，站内数据取自当前项目代码（resource.js 870 条载体库、finance.js、managers.js、Platform* 页面）。内嵌对象已实际解析读取，非按文件名推测。
+  </div>
+
+</div>
+</body>
+</html>

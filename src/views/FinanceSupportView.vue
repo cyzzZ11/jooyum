@@ -1326,7 +1326,25 @@ onBeforeUnmount(() => {
   background: linear-gradient(160deg, rgba(15, 29, 49, 0.72), rgba(7, 15, 27, 0.5));
   overflow: hidden;
   outline: none;
+  cursor: pointer;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 280ms ease;
+}
+
+/* 整张卡片（含内部 logo、文字）统一手型光标 */
+.fx-logo-card,
+.fx-logo-card * {
+  cursor: pointer;
+}
+
+/* hover 光晕：与数字公共服务驿站卡片一致 */
+.fx-logo-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
 }
 
 .fx-logo-card .fx-logo-plate {
@@ -1377,11 +1395,19 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
-/* hover 仅保留阴影/发光，不再位移与切换内容 */
+/* hover：上浮 + 边框发光 + 光晕，与数字公共服务驿站卡片一致 */
 .fx-logo-card:hover,
-.fx-logo-card:focus-visible {
-  border-color: rgba(103, 232, 249, 0.42);
-  box-shadow: 0 18px 44px -26px rgba(56, 189, 248, 0.7);
+.fx-logo-card:focus-visible,
+.fx-logo-card.is-in:hover,
+.fx-logo-card.is-in:focus-visible {
+  border-color: rgba(103, 232, 249, 0.45);
+  box-shadow: 0 18px 44px -28px rgba(56, 189, 248, 0.7);
+  transform: translateY(-2px);
+}
+
+.fx-logo-card:hover::after,
+.fx-logo-card:focus-visible::after {
+  opacity: 1;
 }
 
 /* ═══ 底部 ═══ */
