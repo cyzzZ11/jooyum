@@ -1,5 +1,5 @@
 <template>
-  <header class="site-nav">
+  <header class="site-nav" :class="{ 'site-nav--light': navLight }">
     <div class="site-nav__inner">
       <div class="site-nav__brand">
         <a href="/" class="site-nav__logo" aria-label="松江大学城科创源 首页">
@@ -165,7 +165,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTheme } from '@/composables/useTheme'
 
@@ -174,6 +174,28 @@ const { isDark, toggleTheme } = useTheme()
 
 const route = useRoute()
 const activePath = ref(route.path)
+
+/* 支持深色主题的页面；其余页面强制浅色，导航也同步保持浅色，避免深色导航压在浅色页面上 */
+const DARK_PAGE_PATHS = [
+  '/',
+  '/company-index',
+  '/finance-support',
+  '/public-service',
+  '/resource',
+  '/service-center',
+  '/cgzh/laboratory',
+  '/cgzh/ecnu-platform',
+  '/cgzh-gx/tech-demand-platform',
+  '/cgzh-qy/tech-demand-platform',
+  '/cgzh-gx/university-tech-demand'
+]
+
+const navLight = computed(() => {
+  if (!isDark.value) return true
+  return !DARK_PAGE_PATHS.some((p) =>
+    p === '/' ? route.path === '/' : route.path === p || route.path.startsWith(`${p}/`)
+  )
+})
 const menuOpen = ref(false)
 const openDropdown = ref('')
 const openSub = ref('')

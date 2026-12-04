@@ -11,8 +11,8 @@
   --rd-accent: #38bdf8;
   --rd-accent-2: #34d399;
   --rd-warn: #fbbf24;
-  --rd-radius: 16px;
-  --rd-font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --rd-radius: var(--ui-radius-lg);
+  --rd-font: var(--ui-font);
   position: relative;
   isolation: isolate;
   overflow-x: clip;
@@ -21,19 +21,19 @@
   background: var(--rd-bg);
   color: var(--rd-text);
   font-family: var(--rd-font);
-  line-height: 1.7;
+  line-height: var(--ui-lh-normal);
   -webkit-font-smoothing: antialiased;
 }
 
 .rd-page.theme-light {
-  --rd-bg: #f3f8fd;
+  --rd-bg: var(--ui-canvas, #f3f8fd);
   --rd-panel: rgba(255, 255, 255, 0.9);
   --rd-panel-2: rgba(255, 255, 255, 0.98);
   --rd-line: rgba(14, 116, 178, 0.16);
   --rd-line-strong: rgba(14, 116, 178, 0.36);
-  --rd-text: #0f2233;
-  --rd-muted: #5a7189;
-  --rd-accent: #0ea5e9;
+  --rd-text: var(--ui-text, #0f2233);
+  --rd-muted: var(--ui-text-3, #5a7189);
+  --rd-accent: var(--ui-primary, #0ea5e9);
   --rd-accent-2: #059669;
   --rd-warn: #d97706;
 }

@@ -920,14 +920,14 @@ main {
 
 /* 浅色主题 */
 .theme-light.page--service-center {
-  background: #f4f8fc;
-  color: #1e293b;
-  --sc-text: #1e293b;
-  --sc-muted: #5b7189;
+  background: var(--ui-canvas, #f4f8fc);
+  color: var(--ui-text-2, #1e293b);
+  --sc-text: var(--ui-text, #1e293b);
+  --sc-muted: var(--ui-text-3, #5b7189);
   --sc-line: rgba(37, 99, 176, 0.14);
   --sc-panel: rgba(255, 255, 255, 0.86);
-  --sc-cyan: #2563b0;
-  --sc-sky: #1d4ed8;
+  --sc-cyan: var(--ui-primary, #2563b0);
+  --sc-sky: var(--ui-primary-dark, #1d4ed8);
 }
 .theme-light .sc-bg__grid {
   background-image:
@@ -938,7 +938,7 @@ main {
   color: rgba(37, 99, 176, 0.055);
 }
 .theme-light .sc-hero__title {
-  background: linear-gradient(120deg, #0f2a4a, #2563b0 60%, #1d4ed8);
+  background: linear-gradient(120deg, #0f172a, #0284c7 60%, #0ea5e9);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -958,11 +958,11 @@ main {
 .theme-light .sc-steps h3,
 .theme-light .sc-commit__item strong,
 .theme-light .sc-contact__info h2 {
-  color: #0f2a4a;
+  color: var(--ui-text, #0f172a);
 }
 .theme-light .sc-card__items strong,
 .theme-light .sc-contact__list li {
-  color: #33475f;
+  color: var(--ui-text-2, #475569);
 }
 .theme-light .sc-tab {
   background: #fff;
@@ -972,7 +972,7 @@ main {
 }
 .theme-light .sc-tab.active {
   color: #fff;
-  background: linear-gradient(120deg, #2563b0, #1d4ed8);
+  background: linear-gradient(120deg, var(--ui-primary, #0284c7), var(--ui-primary-light, #38bdf8));
 }
 .theme-light .sc-form input,
 .theme-light .sc-form select,
@@ -989,13 +989,13 @@ main {
 }
 .theme-light .sc-form__submit {
   color: #fff;
-  background: linear-gradient(120deg, #2563b0, #1d4ed8);
+  background: linear-gradient(120deg, var(--ui-primary, #0284c7), var(--ui-primary-light, #38bdf8));
 }
 .theme-light .sc-footer {
-  background: #eaf2fa;
+  background: var(--ui-surface-alt, #f1f5f9);
 }
 .theme-light .sc-footer p {
-  color: #5b7189;
+  color: var(--ui-text-3, #64748b);
 }
 
 /* 响应式 */

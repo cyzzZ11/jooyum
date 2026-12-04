@@ -205,6 +205,65 @@
   </div>
 </section>
 
+<!-- ═══ 关联图谱 ═══ -->
+<section class="graph-section" id="graph">
+  <div class="container">
+    <h2 class="section-title">专利关联图谱</h2>
+    <p class="section-desc">入池专利按技术领域与专利权属关联成网，悬停任意节点可高亮其上下游关系。</p>
+
+    <div class="graph-wrap">
+      <svg class="graph-svg" viewBox="0 0 1000 560" role="img" aria-label="专利技术领域与专利权属关联图谱">
+        <!-- 连线 -->
+        <g>
+          <line
+            v-for="link in graphLinks"
+            :key="`${link.s}-${link.t}`"
+            :x1="nodeById(link.s).x"
+            :y1="nodeById(link.s).y"
+            :x2="nodeById(link.t).x"
+            :y2="nodeById(link.t).y"
+            class="graph-link"
+            :class="{ 'is-active': isLinkActive(link), 'is-dim': hoverId && !isLinkActive(link) }"
+            :stroke="hoverId && isLinkActive(link) ? link.color : undefined"
+          />
+        </g>
+
+        <!-- 中心节点 -->
+        <g class="graph-node graph-node--center" :class="{ 'is-active': hoverId === 'center' }" @mouseenter="hoverId = 'center'" @mouseleave="hoverId = ''">
+          <circle cx="500" cy="280" r="54" class="graph-halo" />
+          <circle cx="500" cy="280" r="40" />
+          <text x="500" y="276" text-anchor="middle">专利</text>
+          <text x="500" y="294" text-anchor="middle">共享池</text>
+        </g>
+
+        <!-- 领域 / 权属节点 -->
+        <g
+          v-for="node in graphNodes"
+          :key="node.id"
+          class="graph-node"
+          :class="[`graph-node--${node.type}`, { 'is-active': hoverId === node.id, 'is-dim': hoverId && hoverId !== node.id && !isNeighbor(node.id) }]"
+          @mouseenter="hoverId = node.id"
+          @mouseleave="hoverId = ''"
+        >
+          <circle :cx="node.x" :cy="node.y" :r="node.type === 'field' ? 34 : 24" :fill="node.color" fill-opacity="0.14" :stroke="node.color" />
+          <text
+            :x="node.x"
+            :y="node.type === 'owner' ? node.y + 24 + 16 : node.y + 4"
+            :class="{ 'graph-label--outside': node.type === 'owner' }"
+            text-anchor="middle"
+            :fill="node.color"
+          >{{ node.label }}</text>
+        </g>
+      </svg>
+      <div class="graph-legend">
+        <span><i class="dot dot--center"></i>共享池</span>
+        <span><i class="dot dot--field"></i>技术领域</span>
+        <span><i class="dot dot--owner"></i>专利权属</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ Stats ═══ -->
 <section class="stats" id="stats">
   <div class="container">
@@ -404,7 +463,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 import PageRail from '@/components/PageRail.vue'
 
@@ -416,6 +475,67 @@ const railSections = [
   { id: 'stats', label: '平台数据' },
   { id: 'process', label: '共享流程' },
 ]
+
+// ═══ 专利关联图谱（数据取自本页 6 条专利）═══
+const graphFields = [
+  { name: '人工智能', owner: '浙江大学', color: '#38bdf8' },
+  { name: '新能源', owner: '清华大学', color: '#34d399' },
+  { name: '生物医药', owner: '百济神州研究院', color: '#f472b6' },
+  { name: '半导体', owner: '中科院微电子所', color: '#a78bfa' },
+  { name: '智能制造', owner: '华中科技大学', color: '#fbbf24' },
+  { name: '新材料', owner: '哈尔滨工程大学', color: '#fb7185' },
+]
+
+const GRAPH_CX = 500
+const GRAPH_CY = 280
+
+const graphNodes = graphFields.flatMap((field, index) => {
+  const fa = (-90 + index * 60) * (Math.PI / 180)
+  const oa = (-90 + index * 60 + 30) * (Math.PI / 180)
+  return [
+    {
+      id: `f${index}`,
+      type: 'field',
+      label: field.name,
+      color: field.color,
+      x: GRAPH_CX + Math.cos(fa) * 170,
+      y: GRAPH_CY + Math.sin(fa) * 170,
+    },
+    {
+      id: `o${index}`,
+      type: 'owner',
+      label: field.owner,
+      color: field.color,
+      x: GRAPH_CX + Math.cos(oa) * 290,
+      y: GRAPH_CY + Math.sin(oa) * 290,
+    },
+  ]
+})
+
+const graphLinks = graphFields.flatMap((field, index) => [
+  { s: 'center', t: `f${index}`, color: field.color },
+  { s: `f${index}`, t: `o${index}`, color: field.color },
+])
+
+const hoverId = ref('')
+
+function nodeById(id) {
+  if (id === 'center') return { x: GRAPH_CX, y: GRAPH_CY }
+  return graphNodes.find((node) => node.id === id) || { x: 0, y: 0 }
+}
+
+function isLinkActive(link) {
+  if (!hoverId.value) return false
+  return link.s === hoverId.value || link.t === hoverId.value
+}
+
+function isNeighbor(id) {
+  return graphLinks.some(
+    (link) =>
+      (link.s === hoverId.value && link.t === id) ||
+      (link.t === hoverId.value && link.s === id)
+  )
+}
 
 onMounted(() => {
   document.querySelectorAll('.patent-tabs').forEach((tabGroup) => {
@@ -501,37 +621,37 @@ onMounted(() => {
 /* ── Reset & Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .page--zlgxc {
-  --color-bg:        #EFF5FB;
-  --color-bg-alt:    #E3EDF7;
-  --color-surface:   #FFFFFF;
-  --color-primary:   #3178C6;
-  --color-primary-d: #1B5A9E;
-  --color-primary-l: #5B9BD5;
-  --color-accent:    #0EA5E9;
-  --color-text:      #162036;
-  --color-text-2:    #536580;
-  --color-text-3:    #8494A8;
-  --color-border:    #D4DFED;
-  --color-border-l:  #E8EFF7;
-  --color-tag-bg:    #E8F1FA;
-  --color-tag-text:  #2C6DA0;
-  --color-success:   #16A37B;
-  --color-warning:   #D97706;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --color-bg:        var(--ui-canvas, #f8fafc);
+  --color-bg-alt:    var(--ui-surface-alt, #f1f5f9);
+  --color-surface:   var(--ui-surface, #ffffff);
+  --color-primary:   var(--ui-primary, #0284c7);
+  --color-primary-d: var(--ui-primary-dark, #0369a1);
+  --color-primary-l: var(--ui-primary-light, #38bdf8);
+  --color-accent:    #0ea5e9;
+  --color-text:      var(--ui-text, #0f172a);
+  --color-text-2:    var(--ui-text-2, #475569);
+  --color-text-3:    var(--ui-text-4, #94a3b8);
+  --color-border:    var(--ui-border, #e2e8f0);
+  --color-border-l:  var(--ui-border-soft, #f1f5f9);
+  --color-tag-bg:    var(--ui-primary-soft, #e0f2fe);
+  --color-tag-text:  var(--ui-primary-dark, #0369a1);
+  --color-success:   #16a37b;
+  --color-warning:   #d97706;
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
   --shadow-sm: 0 1px 3px rgba(22,32,54,.06);
   --shadow-md: 0 4px 16px rgba(22,32,54,.08);
   --shadow-lg: 0 8px 30px rgba(22,32,54,.10);
-  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
+  --font-sans: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
 }
-.page--zlgxc { font-size: 16px; scroll-behavior: smooth; }
+.page--zlgxc { font-size: var(--ui-fs-base); scroll-behavior: smooth; }
 .page--zlgxc {
   font-family: var(--font-sans);
   background: var(--color-bg);
   color: var(--color-text);
-  line-height: 1.65;
+  line-height: var(--ui-lh-normal);
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--color-primary); text-decoration: none; }
@@ -729,6 +849,77 @@ img { max-width: 100%; display: block; }
   transition: gap .2s;
 }
 .patent-action:hover { gap: 8px; }
+
+/* ── 专利关联图谱 ── */
+.graph-section { padding: 72px 0 8px; }
+.graph-wrap {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(14, 165, 233, 0.08), transparent 62%),
+    var(--color-surface);
+  border: 1px solid var(--color-border-l);
+  overflow: hidden;
+}
+.graph-svg { display: block; width: 100%; height: auto; }
+.graph-link {
+  stroke: rgba(100, 116, 139, 0.28);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 6;
+  animation: graph-flow 7s linear infinite;
+  transition: stroke 220ms ease, opacity 220ms ease, stroke-width 220ms ease;
+}
+.graph-link.is-active { stroke-width: 2; animation-duration: 2.4s; }
+.graph-link.is-dim { opacity: 0.18; }
+@keyframes graph-flow { to { stroke-dashoffset: -120; } }
+
+.graph-node { cursor: pointer; transition: opacity 220ms ease; }
+.graph-node circle {
+  stroke-width: 1.4;
+  transition: fill-opacity 220ms ease, stroke-width 220ms ease, filter 220ms ease;
+}
+.graph-node:hover circle { fill-opacity: 0.26; }
+.graph-node.is-active circle {
+  fill-opacity: 0.3;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+.graph-node.is-dim { opacity: 0.28; }
+.graph-node text {
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
+}
+.graph-node text.graph-label--outside { font-size: 12px; font-weight: 500; }
+.graph-node--center circle { fill: rgba(14, 165, 233, 0.16); stroke: #0ea5e9; }
+.graph-node--center text { fill: #0ea5e9; font-size: 14px; }
+.graph-node--center .graph-halo {
+  fill: rgba(14, 165, 233, 0.08);
+  stroke: rgba(14, 165, 233, 0.25);
+  stroke-dasharray: 3 5;
+  animation: graph-pulse 4s ease-in-out infinite;
+}
+@keyframes graph-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.graph-legend {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--color-text-2);
+}
+.graph-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.graph-legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+.graph-legend .dot--center { background: #0ea5e9; }
+.graph-legend .dot--field { background: #38bdf8; }
+.graph-legend .dot--owner { background: #a78bfa; }
 
 /* ── Stats ── */
 .stats { padding: 64px 0; }

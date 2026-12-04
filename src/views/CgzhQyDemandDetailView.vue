@@ -297,9 +297,9 @@
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .page--cgzh-qy-demand-detail-ai-qc {
-      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--ui-font);
       background: var(--ice-50); color: var(--gray-800);
-      line-height: 1.6; min-height: 100vh;
+      line-height: var(--ui-lh-normal); min-height: 100vh;
     }
 
     /* ========== 导航 ========== */

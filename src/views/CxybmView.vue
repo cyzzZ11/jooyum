@@ -389,28 +389,28 @@ onMounted(() => {
 <style scoped>
 
     .page--cxybm {
-      /* 色彩系统 - 浅冰蓝 #1472B4 信号蓝 */
-      --color-signal: #1472B4;
-      --color-signal-dark: #0D5A8F;
-      --color-signal-darker: #0A4570;
-      --color-signal-light: #3A8FCC;
-      --color-signal-pale: #E8F2FA;
-      --color-signal-ghost: #F3F8FC;
-      --color-canvas: #F7FAFD;
-      --color-surface: #FFFFFF;
-      --color-surface-alt: #EEF4F9;
-      --color-ink: #1A2A3A;
-      --color-ink-secondary: #3D5066;
-      --color-muted: #6B8299;
-      --color-rule: #D4E2EE;
-      --color-rule-light: #E8F0F6;
-      --color-success: #2D8B57;
-      --color-warning: #C67A1A;
+      /* 色彩系统 - 全站统一科技天蓝 */
+      --color-signal: var(--ui-primary, #0284c7);
+      --color-signal-dark: var(--ui-primary-dark, #0369a1);
+      --color-signal-darker: var(--ui-primary-darker, #075985);
+      --color-signal-light: var(--ui-primary-light, #38bdf8);
+      --color-signal-pale: var(--ui-primary-soft, #e0f2fe);
+      --color-signal-ghost: var(--ui-primary-ghost, #f0f9ff);
+      --color-canvas: var(--ui-canvas, #f8fafc);
+      --color-surface: var(--ui-surface, #ffffff);
+      --color-surface-alt: var(--ui-surface-alt, #f1f5f9);
+      --color-ink: var(--ui-text, #0f172a);
+      --color-ink-secondary: var(--ui-text-2, #475569);
+      --color-muted: var(--ui-text-4, #94a3b8);
+      --color-rule: var(--ui-border, #e2e8f0);
+      --color-rule-light: var(--ui-border-soft, #f1f5f9);
+      --color-success: #2d8b57;
+      --color-warning: #c67a1a;
 
       /* 排版 */
-      --font-display: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-display: var(--ui-font);
+      --font-body: var(--ui-font);
+      --font-mono: var(--ui-font-mono);
 
       /* 间距 */
       --space-xs: 0.25rem;
@@ -442,7 +442,7 @@ onMounted(() => {
       margin: 0;
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: var(--ui-lh-normal);
       color: var(--color-ink);
       background-color: var(--color-canvas);
       -webkit-font-smoothing: antialiased;

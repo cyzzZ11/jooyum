@@ -3,8 +3,8 @@
 <!-- ===== Top Wave ===== -->
 <div class="top-wave" aria-hidden="true">
   <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,40 C360,120 720,0 1080,80 C1260,110 1380,60 1440,40 L1440,0 L0,0 Z" fill="#2563b0" opacity="0.9"/>
-    <path d="M0,60 C360,10 720,100 1080,40 C1260,20 1380,70 1440,60 L1440,0 L0,0 Z" fill="#4a90d9" opacity="0.5"/>
+    <path d="M0,40 C360,120 720,0 1080,80 C1260,110 1380,60 1440,40 L1440,0 L0,0 Z" fill="#0ea5e9" opacity="0.16"/>
+    <path d="M0,60 C360,10 720,100 1080,40 C1260,20 1380,70 1440,60 L1440,0 L0,0 Z" fill="#38bdf8" opacity="0.1"/>
   </svg>
 </div>
 
@@ -59,30 +59,30 @@
           <title>技术经理人桥梁示意</title>
           <desc>左侧为实验室代表科研成果与专利技术，右侧为市场代表产业需求与商业价值，中间技术经理人作为桥梁连接两端。</desc>
           <!-- Lab side -->
-          <rect x="20" y="100" width="80" height="90" rx="6" fill="#dbeafe" stroke="#2563b0" stroke-width="1.5"/>
-          <text x="60" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">实验室</text>
-          <text x="60" y="155" text-anchor="middle" font-size="9" fill="#4f6280">科研成果</text>
-          <text x="60" y="170" text-anchor="middle" font-size="9" fill="#4f6280">专利技术</text>
+          <rect x="20" y="100" width="80" height="90" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="60" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">实验室</text>
+          <text x="60" y="155" text-anchor="middle" font-size="9" fill="#64748b">科研成果</text>
+          <text x="60" y="170" text-anchor="middle" font-size="9" fill="#64748b">专利技术</text>
           <!-- Market side -->
-          <rect x="220" y="100" width="80" height="90" rx="6" fill="#fef3c7" stroke="#e8733a" stroke-width="1.5"/>
-          <text x="260" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#7c2d12">市场</text>
-          <text x="260" y="155" text-anchor="middle" font-size="9" fill="#4f6280">产业需求</text>
-          <text x="260" y="170" text-anchor="middle" font-size="9" fill="#4f6280">商业价值</text>
+          <rect x="220" y="100" width="80" height="90" rx="6" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+          <text x="260" y="135" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">市场</text>
+          <text x="260" y="155" text-anchor="middle" font-size="9" fill="#64748b">产业需求</text>
+          <text x="260" y="170" text-anchor="middle" font-size="9" fill="#64748b">商业价值</text>
           <!-- Bridge -->
-          <path d="M100,145 Q160,100 220,145" stroke="#2563b0" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M100,145 Q160,110 220,145" stroke="#4a90d9" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+          <path d="M100,145 Q160,100 220,145" stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M100,145 Q160,110 220,145" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
           <!-- Person on bridge -->
-          <circle cx="160" cy="118" r="12" fill="#0d9488"/>
+          <circle cx="160" cy="118" r="12" fill="#0369a1"/>
           <text x="160" y="122" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">TM</text>
-          <text x="160" y="100" text-anchor="middle" font-size="10" font-weight="600" fill="#0d9488">技术经理人</text>
+          <text x="160" y="100" text-anchor="middle" font-size="10" font-weight="600" fill="#0369a1">技术经理人</text>
           <!-- Connection lines -->
-          <line x1="60" y1="190" x2="60" y2="220" stroke="#2563b0" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
-          <text x="60" y="235" text-anchor="middle" font-size="8" fill="#4f6280">高校 / 科研院所</text>
-          <line x1="260" y1="190" x2="260" y2="220" stroke="#e8733a" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
-          <text x="260" y="235" text-anchor="middle" font-size="8" fill="#4f6280">企业 / 产业链</text>
+          <line x1="60" y1="190" x2="60" y2="220" stroke="#0284c7" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+          <text x="60" y="235" text-anchor="middle" font-size="8" fill="#64748b">高校 / 科研院所</text>
+          <line x1="260" y1="190" x2="260" y2="220" stroke="#0ea5e9" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+          <text x="260" y="235" text-anchor="middle" font-size="8" fill="#64748b">企业 / 产业链</text>
           <!-- Arrows -->
-          <polygon points="98,147 106,143 106,151" fill="#2563b0"/>
-          <polygon points="222,147 214,143 214,151" fill="#e8733a"/>
+          <polygon points="98,147 106,143 106,151" fill="#0284c7"/>
+          <polygon points="222,147 214,143 214,151" fill="#0ea5e9"/>
         </svg>
       </div>
     </div>
@@ -265,7 +265,7 @@ onMounted(() => {
   if (!grid) return
 
   const tagHtml = (tags) => tags
-    .map((t) => `<span class="roster-tag" style="background:#EEF4FB;color:#215A86">${t}</span>`)
+    .map((t) => `<span class="roster-tag" style="background:#e0f2fe;color:#0369a1">${t}</span>`)
     .join('')
 
   // 动态插入的 DOM 不带 scoped 属性，需手动补上，否则组件内样式不生效
@@ -322,7 +322,7 @@ onMounted(() => {
       </div>
       <div class="modal-section">
         <div class="modal-section-label">服务领域</div>
-        <div class="modal-tags">${org.tags.map((t) => `<span class="modal-tag" style="background:#EEF4FB;color:#215A86">${t}</span>`).join('')}</div>
+        <div class="modal-tags">${org.tags.map((t) => `<span class="modal-tag" style="background:#e0f2fe;color:#0369a1">${t}</span>`).join('')}</div>
       </div>
       ${org.photos.length ? `
       <div class="modal-section">
@@ -387,37 +387,37 @@ onMounted(() => {
 <style scoped>
 
 .page--tech-manager-intro {
-  --color-canvas: #eaf2fb;
-  --color-canvas-deep: #d6e6f8;
-  --color-surface: rgba(255,255,255,0.82);
+  --color-canvas: var(--ui-canvas, #f8fafc);
+  --color-canvas-deep: var(--ui-surface-alt, #f1f5f9);
+  --color-surface: rgba(255,255,255,0.86);
   --color-surface-solid: #ffffff;
-  --color-ink: #1a2740;
-  --color-muted: #4f6280;
-  --color-light: #7b90aa;
-  --color-rule: rgba(80,120,180,0.15);
-  --color-primary: #2563b0;
-  --color-primary-deep: #1b4a8a;
-  --color-accent: #0d9488;
-  --color-accent-light: #ccfbf1;
-  --color-warm: #e8733a;
-  --color-warm-light: #fff1e6;
-  --color-highlight: #fef3c7;
-  --font-display: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-body: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --shadow-soft: 0 2px 16px rgba(30,60,110,0.07);
-  --shadow-card: 0 4px 24px rgba(30,60,110,0.10);
-  --shadow-lift: 0 8px 32px rgba(30,60,110,0.13);
+  --color-ink: var(--ui-text, #0f172a);
+  --color-muted: var(--ui-text-2, #475569);
+  --color-light: var(--ui-text-4, #94a3b8);
+  --color-rule: var(--ui-border, #e2e8f0);
+  --color-primary: var(--ui-primary, #0284c7);
+  --color-primary-deep: var(--ui-primary-dark, #0369a1);
+  --color-accent: var(--ui-primary-light, #38bdf8);
+  --color-accent-light: var(--ui-primary-soft, #e0f2fe);
+  --color-warm: var(--ui-primary, #0284c7);
+  --color-warm-light: var(--ui-primary-soft, #e0f2fe);
+  --color-highlight: var(--ui-primary-soft, #e0f2fe);
+  --font-display: var(--ui-font);
+  --font-body: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --shadow-soft: 0 2px 16px rgba(2, 132, 199, 0.07);
+  --shadow-card: 0 4px 24px rgba(2, 132, 199, 0.10);
+  --shadow-lift: 0 8px 32px rgba(2, 132, 199, 0.13);
 }
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 .page--tech-manager-intro { scroll-behavior: smooth; }
 .page--tech-manager-intro {
   font-family: var(--font-body);
   color: var(--color-ink);
-  line-height: 1.7;
+  line-height: var(--ui-lh-normal);
   background: linear-gradient(180deg, var(--color-canvas) 0%, var(--color-canvas-deep) 40%, var(--color-canvas) 100%);
   min-height: 100vh;
   overflow-x: hidden;
@@ -604,7 +604,7 @@ section + section { border-top: 1px solid var(--color-rule); }
 .resp-icon {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, var(--color-primary), #4a90d9);
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -621,7 +621,7 @@ section + section { border-top: 1px solid var(--color-rule); }
 .resp-card p {
   font-size: 0.9rem;
   color: var(--color-muted);
-  line-height: 1.7;
+  line-height: var(--ui-lh-normal);
 }
 
 /* ===== Tech Manager Roster ===== */
@@ -707,7 +707,7 @@ section + section { border-top: 1px solid var(--color-rule); }
 .roster-summary {
   font-size: 0.84rem;
   color: var(--color-muted);
-  line-height: 1.7;
+  line-height: var(--ui-lh-normal);
   margin: 8px 0 12px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1014,7 +1014,7 @@ section + section { border-top: 1px solid var(--color-rule); }
 
 /* ===== Case study ===== */
 .case-block {
-  background: linear-gradient(135deg, #1e3a5f, #2563b0);
+  background: linear-gradient(135deg, #0f172a, #0284c7);
   border-radius: var(--radius-lg);
   padding: clamp(32px, 5vw, 56px);
   color: #fff;
@@ -1167,7 +1167,7 @@ section + section { border-top: 1px solid var(--color-rule); }
 .policy-card p {
   font-size: 0.88rem;
   color: var(--color-muted);
-  line-height: 1.7;
+  line-height: var(--ui-lh-normal);
 }
 
 /* ===== Quote ===== */
@@ -1298,7 +1298,7 @@ a:focus-visible, button:focus-visible {
 @media print {
   .page--tech-manager-intro { background: #fff; }
   .nav-dots, .top-wave { display: none; }
-  .case-block { background: #2563b0 !important; color: #fff !important; }
+  .case-block { background: #0284c7 !important; color: #fff !important; }
   section { break-inside: avoid; }
 }
 

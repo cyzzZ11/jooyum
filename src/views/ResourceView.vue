@@ -399,7 +399,7 @@ function parkHouseCount(parkId) {
   --rs-accent-2: #34d399;
   --rs-warn: #fbbf24;
   --rs-radius: 16px;
-  --rs-font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --rs-font: var(--ui-font);
   position: relative;
   isolation: isolate;
   overflow-x: clip;
@@ -411,15 +411,15 @@ function parkHouseCount(parkId) {
 }
 
 .page--resource.theme-light {
-  --rs-bg: #f3f8fd;
-  --rs-bg-soft: #ffffff;
+  --rs-bg: var(--ui-canvas, #f3f8fd);
+  --rs-bg-soft: var(--ui-surface, #ffffff);
   --rs-panel: rgba(255, 255, 255, 0.9);
   --rs-panel-strong: rgba(255, 255, 255, 0.98);
   --rs-line: rgba(14, 116, 178, 0.16);
   --rs-line-strong: rgba(14, 116, 178, 0.36);
-  --rs-text: #0f2233;
-  --rs-muted: #5a7189;
-  --rs-accent: #0ea5e9;
+  --rs-text: var(--ui-text, #0f2233);
+  --rs-muted: var(--ui-text-3, #5a7189);
+  --rs-accent: var(--ui-primary, #0ea5e9);
   --rs-accent-2: #059669;
   --rs-warn: #d97706;
 }

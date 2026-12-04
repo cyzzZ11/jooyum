@@ -362,7 +362,7 @@ useSmoothScroll({ offset: 76 })
   overflow-x: hidden;
   background: #060d18;
   color: var(--ci-text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-family: var(--ui-font);
 }
 
 .page--company-index *,
@@ -1125,15 +1125,15 @@ main {
 }
 
 .theme-light.page--company-index {
-  --ci-cyan: #0e74b2;
-  --ci-sky: #096aa6;
+  --ci-cyan: var(--ui-primary, #0e74b2);
+  --ci-sky: var(--ui-primary-dark, #096aa6);
   --ci-indigo: #4f46b8;
-  --ci-heading: #0b2945;
-  --ci-text: #203b55;
-  --ci-muted: #526c86;
+  --ci-heading: var(--ui-text, #0b2945);
+  --ci-text: var(--ui-text-2, #203b55);
+  --ci-muted: var(--ui-text-3, #526c86);
   --ci-line: rgba(14, 116, 178, 0.17);
   --ci-panel: linear-gradient(160deg, #ffffff, #f1f7fd);
-  background: #f3f8fd;
+  background: var(--ui-canvas, #f3f8fd);
 }
 
 .theme-light .ci-bg__grid {
@@ -1164,7 +1164,7 @@ main {
 
 .theme-light .ci-about__content p.is-lead {
   background: linear-gradient(100deg, rgba(14, 116, 178, 0.08), rgba(255, 255, 255, 0.7));
-  color: #203b55;
+  color: var(--ui-text-2, #203b55);
 }
 
 .theme-light .ci-services {

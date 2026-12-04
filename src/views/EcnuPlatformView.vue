@@ -106,25 +106,25 @@ const platforms = [
   --ec-text: #e6f3ff;
   --ec-muted: #8ea9c6;
   --ec-accent: #38bdf8;
-  --ec-font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --ec-font: var(--ui-font);
   position: relative;
   isolation: isolate;
   overflow-x: clip;
   background: var(--ec-bg);
   color: var(--ec-text);
   font-family: var(--ec-font);
-  line-height: 1.65;
+  line-height: var(--ui-lh-normal);
   -webkit-font-smoothing: antialiased;
 }
 
 .page--ecnu.theme-light {
-  --ec-bg: #f3f8fd;
+  --ec-bg: var(--ui-canvas, #f3f8fd);
   --ec-panel: rgba(255, 255, 255, 0.92);
   --ec-line: rgba(14, 116, 178, 0.16);
   --ec-line-strong: rgba(14, 116, 178, 0.36);
-  --ec-text: #0f2233;
-  --ec-muted: #5a7189;
-  --ec-accent: #0ea5e9;
+  --ec-text: var(--ui-text, #0f2233);
+  --ec-muted: var(--ui-text-3, #5a7189);
+  --ec-accent: var(--ui-primary, #0ea5e9);
 }
 
 .ec-bg {

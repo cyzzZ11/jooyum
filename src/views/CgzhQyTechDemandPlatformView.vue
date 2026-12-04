@@ -459,10 +459,10 @@ onBeforeUnmount(() => cleanup?.())
     }
 
     .page--cgzh-qy-tech-demand-platform {
-      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--ui-font);
       background: var(--ice-50);
       color: var(--gray-800);
-      line-height: 1.6;
+      line-height: var(--ui-lh-normal);
       min-height: 100vh;
       overflow-x: hidden;
     }

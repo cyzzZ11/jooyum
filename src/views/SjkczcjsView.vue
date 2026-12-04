@@ -359,23 +359,23 @@ const railSections = [
 <style scoped>
 
 .page--sjkczcjs {
-  --color-canvas: #EFF7FC;
-  --color-surface: #E0EFF8;
-  --color-surface-alt: #D4E8F4;
-  --color-panel: #FFFFFF;
-  --color-ink: #0F2B3D;
-  --color-muted: #4A6A7F;
-  --color-faint: #7A98AB;
-  --color-rule: #C2DAE8;
-  --color-signal: #1472B4;
-  --color-signal-dark: #0E5A8F;
-  --color-signal-light: #3A8FCC;
-  --color-signal-bg: #E8F2FA;
-  --color-accent-warm: #D4880F;
-  --color-accent-green: #1A8A5C;
-  --font-display: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-canvas: var(--ui-canvas, #f8fafc);
+  --color-surface: var(--ui-surface, #ffffff);
+  --color-surface-alt: var(--ui-surface-alt, #f1f5f9);
+  --color-panel: var(--ui-surface, #ffffff);
+  --color-ink: var(--ui-text, #0f172a);
+  --color-muted: var(--ui-text-2, #475569);
+  --color-faint: var(--ui-text-4, #94a3b8);
+  --color-rule: var(--ui-border, #e2e8f0);
+  --color-signal: var(--ui-primary, #0284c7);
+  --color-signal-dark: var(--ui-primary-dark, #0369a1);
+  --color-signal-light: var(--ui-primary-light, #38bdf8);
+  --color-signal-bg: var(--ui-primary-soft, #e0f2fe);
+  --color-accent-warm: var(--ui-primary-dark, #0369a1);
+  --color-accent-green: var(--ui-primary, #0284c7);
+  --font-display: var(--ui-font);
+  --font-body: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -970,7 +970,7 @@ td.amount {
 /* ===== Print ===== */
 @media print {
   .top-bar, .site-footer { display: none; }
-  .part-divider { background: #1a5a8a; color: #fff; }
+  .part-divider { background: var(--color-signal-dark); color: #fff; }
   .utown-section { border: 1px solid #999; background: #fff; }
   .policy-card, .eco-card, .data-card, .utown-feature, .utown-policy-card { break-inside: avoid; }
   .page--sjkczcjs { background: #fff; color: #000; font-size: 11pt; }

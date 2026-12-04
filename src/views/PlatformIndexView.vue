@@ -3,7 +3,7 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="top">
       <div class="hero-grid"></div>
-      <div class="hero-particles" id="particles"></div>
+      <ParticleField class="hero-particles" color="74, 144, 184" :opacity="0.75" :max-particles="84" />
       <div class="hero-content">
         <div class="hero-badge">长三角G60科创走廊 · 策源地松江</div>
         <h1>
@@ -478,6 +478,7 @@
 <script setup>
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useTiltCards } from '@/composables/useTiltCards'
+import ParticleField from '@/components/ParticleField.vue'
 
 useTiltCards('.overview-card')
 useScrollReveal('.fade-in', { className: 'visible' })
@@ -485,23 +486,23 @@ useScrollReveal('.fade-in', { className: 'visible' })
 
 <style scoped>
 .page--platform-index {
-  --primary: #4a90b8;
-  --primary-light: #6baed6;
-  --accent: #7ec8e3;
-  --accent-glow: #a8dce8;
-  --gold: #5ba4cf;
-  --gold-light: #7ec8e3;
-  --surface: #ffffff;
-  --surface-dim: #f0f8ff;
-  --surface-dark: #2c5f7c;
-  --text: #2c3e50;
-  --text-light: #6b8a9e;
-  --text-on-dark: #e0f0fa;
-  --border: #d4eaf5;
-  --radius: 16px;
-  --radius-sm: 8px;
-  --shadow: 0 4px 24px rgba(74, 144, 184, 0.08);
-  --shadow-lg: 0 12px 48px rgba(74, 144, 184, 0.12);
+  --primary: var(--ui-primary, #0284c7);
+  --primary-light: var(--ui-primary-light, #38bdf8);
+  --accent: var(--ui-primary-light, #38bdf8);
+  --accent-glow: #7dd3fc;
+  --gold: var(--ui-primary, #0284c7);
+  --gold-light: var(--ui-primary-light, #38bdf8);
+  --surface: var(--ui-surface, #ffffff);
+  --surface-dim: var(--ui-surface-alt, #f1f5f9);
+  --surface-dark: var(--ui-primary-darker, #075985);
+  --text: var(--ui-text, #0f172a);
+  --text-light: var(--ui-text-3, #64748b);
+  --text-on-dark: #e0f2fe;
+  --border: var(--ui-border, #e2e8f0);
+  --radius: var(--ui-radius-lg);
+  --radius-sm: var(--ui-radius-sm);
+  --shadow: 0 4px 24px rgba(2, 132, 199, 0.08);
+  --shadow-lg: 0 12px 48px rgba(2, 132, 199, 0.12);
 }
 
 * {
@@ -516,10 +517,10 @@ useScrollReveal('.fade-in', { className: 'visible' })
 }
 
 .page--platform-index {
-  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--ui-font);
   color: var(--text);
   background: var(--surface);
-  line-height: 1.8;
+  line-height: var(--ui-lh-normal);
   overflow-x: hidden;
 }
 
@@ -534,10 +535,9 @@ useScrollReveal('.fade-in', { className: 'visible' })
   padding: clamp(28px, 5vh, 64px) 0 clamp(56px, 7vh, 88px);
   background: linear-gradient(
     135deg,
-    #e8f4f8 0%,
-    #d1ecf5 30%,
-    #b8e0ef 60%,
-    #a0d4e8 100%
+    #f8fafc 0%,
+    #e0f2fe 45%,
+    #bae6fd 100%
   );
   overflow: hidden;
 }
@@ -548,17 +548,17 @@ useScrollReveal('.fade-in', { className: 'visible' })
   inset: 0;
   background: radial-gradient(
       circle at 20% 50%,
-      rgba(126, 200, 227, 0.4) 0%,
+      rgba(56, 189, 248, 0.35) 0%,
       transparent 50%
     ),
     radial-gradient(
       circle at 80% 20%,
-      rgba(91, 164, 207, 0.25) 0%,
+      rgba(2, 132, 199, 0.18) 0%,
       transparent 40%
     ),
     radial-gradient(
       circle at 60% 80%,
-      rgba(168, 220, 232, 0.35) 0%,
+      rgba(125, 211, 252, 0.3) 0%,
       transparent 40%
     );
   animation: page--platform-index-heroGlow 8s ease-in-out infinite alternate;
@@ -577,10 +577,10 @@ useScrollReveal('.fade-in', { className: 'visible' })
   position: absolute;
   inset: 0;
   background-image: linear-gradient(
-      rgba(74, 144, 184, 0.06) 1px,
+      rgba(2, 132, 199, 0.06) 1px,
       transparent 1px
     ),
-    linear-gradient(90deg, rgba(74, 144, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
@@ -594,7 +594,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
   position: absolute;
   width: 4px;
   height: 4px;
-  background: rgba(74, 144, 184, 0.25);
+  background: rgba(2, 132, 199, 0.25);
   border-radius: 50%;
   animation: page--platform-index-float linear infinite;
 }
@@ -630,7 +630,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
   gap: 8px;
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(74, 144, 184, 0.2);
+  border: 1px solid rgba(2, 132, 199, 0.2);
   padding: 8px 20px;
   border-radius: 50px;
   font-size: 0.85rem;
@@ -807,7 +807,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--primary);
-  background: rgba(126, 200, 227, 0.15);
+  background: rgba(56, 189, 248, 0.15);
 }
 
 .nav-toggle {
@@ -989,13 +989,13 @@ useScrollReveal('.fade-in', { className: 'visible' })
 }
 
 .tag {
-  background: rgba(126, 200, 227, 0.12);
+  background: rgba(56, 189, 248, 0.12);
   color: var(--primary);
   font-size: 0.8rem;
   font-weight: 500;
   padding: 4px 12px;
   border-radius: 50px;
-  border: 1px solid rgba(126, 200, 227, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.25);
 }
 
 /* ===== KEY METRICS ===== */
@@ -1086,48 +1086,48 @@ useScrollReveal('.fade-in', { className: 'visible' })
 
 /* ===== PLATFORM COLORS ===== */
 .color-tongji {
-  background: linear-gradient(135deg, #5b9bd5, #7ec8e3);
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
 }
 .color-qingrui {
-  background: linear-gradient(135deg, #6baed6, #a0d4e8);
+  background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
 }
 .color-donghua {
-  background: linear-gradient(135deg, #4a90b8, #7ec8e3);
+  background: linear-gradient(135deg, #0369a1, #0ea5e9);
 }
 .color-jiaoda {
-  background: linear-gradient(135deg, #3a7ca5, #6baed6);
+  background: linear-gradient(135deg, #075985, #0284c7);
 }
 
 .bg-tongji {
-  color: #5b9bd5;
+  color: #0284c7;
 }
 .bg-qingrui {
-  color: #6baed6;
+  color: #0ea5e9;
 }
 .bg-donghua {
-  color: #4a90b8;
+  color: #0369a1;
 }
 .bg-jiaoda {
-  color: #3a7ca5;
+  color: #075985;
 }
 
 .color-weina {
-  background: linear-gradient(135deg, #3170a7, #5b9bd5);
+  background: linear-gradient(135deg, #0369a1, #38bdf8);
 }
 .color-donghua-gn {
-  background: linear-gradient(135deg, #2e8b8b, #5bb8b8);
+  background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
 }
 .color-shisu {
-  background: linear-gradient(135deg, #5b6ea8, #8599cc);
+  background: linear-gradient(135deg, #075985, #38bdf8);
 }
 .color-guanggu {
-  background: linear-gradient(135deg, #3a8a8a, #6bc4c4);
+  background: linear-gradient(135deg, #0284c7, #7dd3fc);
 }
 .color-yiqi {
-  background: linear-gradient(135deg, #4a6f8a, #7aadcc);
+  background: linear-gradient(135deg, #0c4a6e, #0284c7);
 }
 .color-6g {
-  background: linear-gradient(135deg, #2878a8, #52b0e0);
+  background: linear-gradient(135deg, #0369a1, #0ea5e9);
 }
 
 .icon-weina {
@@ -1188,7 +1188,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
   background: var(--surface-dim);
 }
 .comparison-table tr:hover td {
-  background: rgba(126, 200, 227, 0.06);
+  background: rgba(56, 189, 248, 0.06);
 }
 
 .comparison-table td:first-child {
@@ -1413,30 +1413,30 @@ useScrollReveal('.fade-in', { className: 'visible' })
 
 /* Color-specific card icons */
 .icon-tongji {
-  background: rgba(91, 155, 213, 0.12);
-  color: #5b9bd5;
+  background: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
 }
 .icon-qingrui {
-  background: rgba(107, 174, 214, 0.12);
-  color: #6baed6;
+  background: rgba(14, 165, 233, 0.12);
+  color: #0ea5e9;
 }
 .icon-donghua {
-  background: rgba(74, 144, 184, 0.12);
-  color: #4a90b8;
+  background: rgba(3, 105, 161, 0.12);
+  color: #0369a1;
 }
 .icon-jiaoda {
-  background: rgba(58, 124, 165, 0.12);
-  color: #3a7ca5;
+  background: rgba(7, 89, 133, 0.12);
+  color: #075985;
 }
 
 /* Highlight box */
 .highlight-box {
   background: linear-gradient(
     135deg,
-    rgba(126, 200, 227, 0.08),
-    rgba(168, 220, 232, 0.08)
+    rgba(56, 189, 248, 0.08),
+    rgba(2, 132, 199, 0.08)
   );
-  border: 1px solid rgba(126, 200, 227, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: var(--radius);
   padding: 2rem;
   margin: 2rem 0;
@@ -1688,7 +1688,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
   transition: all 0.3s;
 }
 .overview-card:hover .overview-card-arrow {
-  background: rgba(126, 200, 227, 0.08);
+  background: rgba(56, 189, 248, 0.08);
   padding-right: 2rem;
 }
 @media (max-width: 900px) {
@@ -1715,7 +1715,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
 }
 .overview-card:active {
   transform: scale(0.97);
-  box-shadow: 0 2px 12px rgba(74, 144, 184, 0.2);
+  box-shadow: 0 2px 12px rgba(2, 132, 199, 0.2);
 }
 .overview-card::after {
   content: '';
@@ -1726,7 +1726,7 @@ useScrollReveal('.fade-in', { className: 'visible' })
   bottom: 0;
   background: radial-gradient(
     circle at var(--x, 50%) var(--y, 50%),
-    rgba(126, 200, 227, 0.3) 0%,
+    rgba(2, 132, 199, 0.3) 0%,
     transparent 70%
   );
   opacity: 0;

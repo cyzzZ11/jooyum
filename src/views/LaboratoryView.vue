@@ -271,27 +271,27 @@ onMounted(async () => {
   --lb-muted: #8ea9c6;
   --lb-accent: #38bdf8;
   --lb-accent-2: #34d399;
-  --lb-font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --lb-font: var(--ui-font);
   position: relative;
   isolation: isolate;
   overflow-x: clip;
   background: var(--lb-bg);
   color: var(--lb-text);
   font-family: var(--lb-font);
-  line-height: 1.65;
+  line-height: var(--ui-lh-normal);
   -webkit-font-smoothing: antialiased;
 }
 
 .page--lab.theme-light {
-  --lb-bg: #f3f8fd;
-  --lb-bg-soft: #ffffff;
+  --lb-bg: var(--ui-canvas, #f3f8fd);
+  --lb-bg-soft: var(--ui-surface, #ffffff);
   --lb-panel: rgba(255, 255, 255, 0.9);
   --lb-panel-strong: rgba(255, 255, 255, 0.98);
   --lb-line: rgba(14, 116, 178, 0.16);
   --lb-line-strong: rgba(14, 116, 178, 0.36);
-  --lb-text: #0f2233;
-  --lb-muted: #5a7189;
-  --lb-accent: #0ea5e9;
+  --lb-text: var(--ui-text, #0f2233);
+  --lb-muted: var(--ui-text-3, #5a7189);
+  --lb-accent: var(--ui-primary, #0ea5e9);
   --lb-accent-2: #059669;
 }
 

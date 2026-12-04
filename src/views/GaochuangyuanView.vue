@@ -347,8 +347,8 @@ useScrollReveal('.stat-card, .service-card, .advantage-card', {
       --border: #e2e8f0;
       
       /* Typography Scale */
-      --font-family-base: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-family-display: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      --font-family-base: var(--ui-font);
+      --font-family-display: var(--ui-font);
       
       /* Font Sizes - Modular Scale (1.25) */
       --text-xs: 0.75rem;     /* 12px */

@@ -374,7 +374,7 @@ onBeforeUnmount(() => {
   --fx-cyan: #67e8f9;
   --fx-deep: #0ea5e9;
   --fx-radius: 16px;
-  --fx-font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --fx-font: var(--ui-font);
 
   position: relative;
   isolation: isolate;
@@ -383,23 +383,23 @@ onBeforeUnmount(() => {
   color: var(--fx-text);
   font-family: var(--fx-font);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: var(--ui-lh-normal);
   -webkit-font-smoothing: antialiased;
 }
 
 /* ═══ 明色版本（默认）：仅覆盖配色，结构不变 ═══ */
 .page--finance.theme-light {
-  --fx-bg: #f4f8fd;
-  --fx-bg-soft: #ffffff;
+  --fx-bg: var(--ui-canvas, #f4f8fd);
+  --fx-bg-soft: var(--ui-surface, #ffffff);
   --fx-panel: rgba(255, 255, 255, 0.86);
   --fx-panel-strong: rgba(255, 255, 255, 0.96);
   --fx-line: rgba(14, 116, 178, 0.16);
   --fx-line-strong: rgba(14, 116, 178, 0.36);
-  --fx-text: #0f2233;
-  --fx-muted: #5a7189;
-  --fx-sky: #0ea5e9;
-  --fx-cyan: #0891b2;
-  --fx-deep: #0369a1;
+  --fx-text: var(--ui-text, #0f2233);
+  --fx-muted: var(--ui-text-3, #5a7189);
+  --fx-sky: var(--ui-primary, #0ea5e9);
+  --fx-cyan: var(--ui-primary-dark, #0891b2);
+  --fx-deep: var(--ui-primary-dark, #0369a1);
 }
 
 .theme-light .fx-bg {

@@ -567,10 +567,10 @@ main {
 
 /* 亮色主题 */
 .theme-light.page--public-service {
-  --ps-text: #12293f;
-  --ps-muted: #5b7591;
+  --ps-text: var(--ui-text, #12293f);
+  --ps-muted: var(--ui-text-3, #5b7591);
   --ps-line: rgba(14, 116, 178, 0.16);
-  background: #f3f8fd;
+  background: var(--ui-canvas, #f3f8fd);
 }
 .theme-light .ps-bg__grid {
   background-image:

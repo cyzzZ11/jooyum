@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<template>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<template>
   <div class="page page--home" :class="{ 'fp-on': fpEnabled, 'theme-dark': isDark }">
     <!-- 科技感光标：带尾巴的三角箭头 + 蓝色泛光 + JS 惯性跟随 -->
     <div class="cursor-layer" aria-hidden="true">
@@ -135,6 +135,7 @@
               <span class="tech-backdrop__beam tech-backdrop__beam--1"></span>
               <span class="tech-backdrop__beam tech-backdrop__beam--2"></span>
               <span class="tech-backdrop__particles"></span>
+              <ParticleField class="tech-backdrop__particle-canvas" :opacity="0.6" :max-particles="96" />
               <span class="tech-backdrop__scan"></span>
               <!-- 鼠标柔光跟随（spotlight） -->
               <span class="tech-backdrop__spotlight"></span>
@@ -943,7 +944,7 @@
                       <path d="M9 18v.01" />
                     </svg>
                   </div>
-                  <div class="stat-number" data-target="500">0</div>
+                  <div class="stat-number" data-count="500" data-target="500">0</div>
                   <div class="stat-label">合作企业</div>
                   <div class="stat-desc">覆盖智能制造、生物医药、人工智能等领域</div>
                 </div>
@@ -962,7 +963,7 @@
                       <path d="M6 12v5c3 3 9 3 12 0v-5" />
                     </svg>
                   </div>
-                  <div class="stat-number" data-target="120">0</div>
+                  <div class="stat-number" data-count="120" data-target="120">0</div>
                   <div class="stat-label">高校研究院所</div>
                   <div class="stat-desc">携手国内顶尖高校共建产学研基地</div>
                 </div>
@@ -983,7 +984,7 @@
                       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
                   </div>
-                  <div class="stat-number" data-target="50000">0</div>
+                  <div class="stat-number" data-count="50000" data-target="50000">0</div>
                   <div class="stat-label">服务创新创业者</div>
                   <div class="stat-desc">累计孵化与赋能创业团队超万支</div>
                 </div>
@@ -1001,7 +1002,7 @@
                       <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                     </svg>
                   </div>
-                  <div class="stat-number" data-target="100">0</div>
+                  <div class="stat-number" data-count="100" data-target="100">0</div>
                   <div class="stat-label">产业基金规模(亿)</div>
                   <div class="stat-desc">链接头部投资机构赋能早期项目</div>
                 </div>
@@ -1216,6 +1217,7 @@ import { useFullPage } from '@/composables/useFullPage'
 import { useHomePage } from '@/composables/useHomePage'
 import { useTheme } from '@/composables/useTheme'
 import { useTiltCards } from '@/composables/useTiltCards'
+import ParticleField from '@/components/ParticleField.vue'
 
 // 子目录部署时的静态资源前缀（如 /dxckc/）
 const baseUrl = import.meta.env.BASE_URL

@@ -381,40 +381,40 @@ const railSections = [
 
 /* ===== Visual System Tokens ===== */
 .page--songjiang-employment-service {
-  --color-canvas: #EFF7FC;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #D9EBF6;
-  --color-surface-deep: #B8D8ED;
-  --color-signal: #1472B4;
-  --color-signal-dark: #0C5A8F;
-  --color-signal-darker: #084670;
-  --color-signal-light: #4A9BD9;
-  --color-signal-tint: #E8F3FA;
-  --color-ink: #12273A;
-  --color-muted: #4A6B82;
-  --color-muted-light: #7A9BB2;
-  --color-rule: #C4DAE8;
-  --color-rule-light: #DEEDF6;
-  --color-accent-warm: #D4763A;
-  --color-accent-green: #2E8B57;
-  --color-accent-ink: #FFFFFF;
+  --color-canvas: var(--ui-canvas, #f8fafc);
+  --color-surface: var(--ui-surface, #ffffff);
+  --color-surface-alt: var(--ui-surface-alt, #f1f5f9);
+  --color-surface-deep: #e2e8f0;
+  --color-signal: var(--ui-primary, #0284c7);
+  --color-signal-dark: var(--ui-primary-dark, #0369a1);
+  --color-signal-darker: var(--ui-primary-darker, #075985);
+  --color-signal-light: var(--ui-primary-light, #38bdf8);
+  --color-signal-tint: var(--ui-primary-soft, #e0f2fe);
+  --color-ink: var(--ui-text, #0f172a);
+  --color-muted: var(--ui-text-2, #475569);
+  --color-muted-light: var(--ui-text-4, #94a3b8);
+  --color-rule: var(--ui-border, #e2e8f0);
+  --color-rule-light: var(--ui-border-soft, #f1f5f9);
+  --color-accent-warm: var(--ui-primary-dark, #0369a1);
+  --color-accent-green: var(--ui-primary, #0284c7);
+  --color-accent-ink: #ffffff;
 
-  --font-display: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--ui-font);
+  --font-body: var(--ui-font);
+  --font-mono: var(--ui-font-mono);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
-  --text-lg: 1.0625rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
+  --text-xs: var(--ui-fs-xs);
+  --text-sm: var(--ui-fs-sm);
+  --text-base: var(--ui-fs-base);
+  --text-lg: var(--ui-fs-lg);
+  --text-xl: var(--ui-fs-xl);
+  --text-2xl: var(--ui-fs-2xl);
+  --text-3xl: var(--ui-fs-3xl);
+  --text-4xl: var(--ui-fs-4xl);
 
-  --leading-tight: 1.3;
-  --leading-normal: 1.6;
-  --leading-relaxed: 1.75;
+  --leading-tight: var(--ui-lh-tight);
+  --leading-normal: var(--ui-lh-normal);
+  --leading-relaxed: 1.8;
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -781,7 +781,7 @@ h1, h2, h3, h4 { margin: 0; line-height: var(--leading-tight); font-weight: 600;
   background: linear-gradient(135deg, var(--color-signal-tint) 0%, #fff 100%);
 }
 .dual-panel--enterprise .dual-panel-header {
-  background: linear-gradient(135deg, #EBF5E8 0%, #fff 100%);
+  background: linear-gradient(135deg, var(--color-signal-tint) 0%, #fff 100%);
 }
 .dual-panel-header h3 {
   font-size: var(--text-xl);
@@ -857,12 +857,12 @@ h1, h2, h3, h4 { margin: 0; line-height: var(--leading-tight); font-weight: 600;
   width: fit-content;
 }
 .policy-tag--new {
-  background: #FFF0E6;
-  color: var(--color-accent-warm);
+  background: var(--color-signal-tint);
+  color: var(--color-signal-dark);
 }
 .policy-tag--hot {
-  background: #FDE8E8;
-  color: #C0392B;
+  background: var(--color-signal-tint);
+  color: var(--color-signal);
 }
 .policy-tag--guide {
   background: var(--color-signal-tint);
@@ -1034,6 +1034,133 @@ h1, h2, h3, h4 { margin: 0; line-height: var(--leading-tight); font-weight: 600;
   text-align: center;
   opacity: 0.6;
   font-size: var(--text-xs);
+}
+
+/* ===== 视觉风格同步「科创服务中心」：浅色玻璃 + 网格 + 天蓝 ===== */
+.page--songjiang-employment-service {
+  position: relative;
+  background: var(--ui-canvas, #f4f8fc);
+  --color-surface: #ffffff;
+  --color-rule: rgba(2, 132, 199, 0.14);
+  --color-rule-light: rgba(2, 132, 199, 0.12);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+.page--songjiang-employment-service::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at 50% 10%, #000 8%, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 10%, #000 8%, transparent 76%);
+}
+.page--songjiang-employment-service > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero：浅色底 + 渐变标题 + 玻璃快捷入口 */
+.hero {
+  background: transparent;
+  color: var(--ui-text);
+  padding: calc(var(--space-3xl) + 8px) 0 var(--space-2xl);
+}
+.hero::before {
+  top: -25%; right: -8%;
+  width: 55%; height: 150%;
+  background: radial-gradient(ellipse, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -20%; left: -10%;
+  width: 50%; height: 140%;
+  background: radial-gradient(ellipse, rgba(2, 132, 199, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h2 {
+  background: linear-gradient(120deg, #0f172a, #0284c7 60%, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  color: var(--ui-text-2);
+  opacity: 1;
+}
+.quick-action {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(2, 132, 199, 0.16);
+  color: var(--ui-text-2);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.06);
+  backdrop-filter: blur(8px);
+}
+.quick-action:hover {
+  background: #ffffff;
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--ui-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.12);
+}
+.quick-action svg {
+  color: var(--ui-primary);
+  opacity: 1;
+}
+
+/* 公告条 */
+.notice-bar {
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.12);
+  backdrop-filter: blur(8px);
+}
+.notice-tag {
+  background: linear-gradient(120deg, var(--ui-primary), var(--ui-primary-light));
+  border-radius: 999px;
+}
+
+/* 卡片统一为白色玻璃面板 */
+.service-card,
+.policy-card,
+.guide-step,
+.dual-panel {
+  background: #ffffff;
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(2, 132, 199, 0.05);
+}
+.service-card,
+.policy-card {
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+.service-card:hover,
+.policy-card:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 16px 34px rgba(2, 132, 199, 0.12);
+  transform: translateY(-3px);
+}
+.service-card-icon {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  border-radius: 12px;
+}
+.guide-section {
+  background: linear-gradient(180deg, rgba(224, 242, 254, 0.55), rgba(248, 250, 252, 0));
+}
+.guide-step::before {
+  background: linear-gradient(135deg, var(--ui-primary), var(--ui-primary-light));
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+.contact-block h3 {
+  border-bottom-color: var(--ui-primary);
+}
+.site-footer {
+  background: #0b1a2b;
 }
 
 /* ===== Mobile Responsive ===== */

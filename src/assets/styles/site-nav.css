@@ -44,8 +44,38 @@
 }
 
 html.theme-dark .site-nav {
+  --bg-primary: #070d18;
+  --bg-secondary: #0f1b2d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(56, 189, 248, 0.45);
+  --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.45);
   background: rgba(7, 13, 24, 0.82);
   border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 深色导航下，下拉面板与箭头改用深色底，避免白底浅字 */
+html.theme-dark .site-nav__dropdown-menu,
+html.theme-dark .site-nav__submenu {
+  background: var(--bg-secondary);
+  border-color: var(--border-light);
+}
+
+html.theme-dark .site-nav__dropdown-menu::before,
+html.theme-dark .site-nav__submenu::before {
+  background: var(--bg-secondary);
+  border-color: var(--border-light);
+}
+
+/* 品牌 Logo 为深色字，深色导航下加白色底牌保证可读 */
+html.theme-dark .site-nav__logo {
+  height: 34px;
+  padding: 3px 10px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .site-nav a {
@@ -428,6 +458,39 @@ html.theme-dark .site-nav {
   border-color: var(--border-glow);
   transform: rotate(20deg);
   box-shadow: var(--shadow-soft);
+}
+
+/* 仅浅色页面强制浅色导航（与页面底色保持一致） */
+html.theme-dark .site-nav.site-nav--light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-light: #e2e8f0;
+  --border-glow: rgba(56, 189, 248, 0.3);
+  --shadow-medium: 0 8px 32px rgba(14, 165, 233, 0.12);
+  background: rgba(248, 250, 252, 0.8);
+  border-bottom-color: var(--border-light);
+}
+
+html.theme-dark .site-nav.site-nav--light .site-nav__dropdown-menu,
+html.theme-dark .site-nav.site-nav--light .site-nav__submenu {
+  background: #ffffff;
+  border-color: var(--border-light);
+}
+
+html.theme-dark .site-nav.site-nav--light .site-nav__dropdown-menu::before,
+html.theme-dark .site-nav.site-nav--light .site-nav__submenu::before {
+  background: #ffffff;
+  border-color: var(--border-light);
+}
+
+html.theme-dark .site-nav.site-nav--light .site-nav__logo {
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 /* ===== 响应式 ===== */
