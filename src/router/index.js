@@ -112,6 +112,13 @@ const routes = [
     meta: { title: '科创服务中心 · 松江大学城科创源', description: '科创服务中心 — 一口受理企业创新需求，科技成果转化、金融支持、数字公共服务、载体资源、政策服务、人才服务一站式办理。' },
   },
   {
+    path: '/digital-twin',
+
+    name: 'digital-twin',
+    component: () => import('@/views/DigitalTwinView.vue'),
+    meta: { title: '科创源数字孪生 · 松江大学城科创源', description: '松江大学城科创源数字孪生 — 以 2.5D 等距沙盘呈现高校院所、创新载体与服务平台，空间、企业与成果数据一图纵览。' },
+  },
+  {
     path: '/zlgxc',
 
     name: 'zlgxc',
@@ -282,12 +289,14 @@ const legacyPathGuard = (to) => {
   return true
 }
 
+const isPreviewSingle =
+  (typeof __PREVIEW_SINGLE__ !== 'undefined' && __PREVIEW_SINGLE__ === true) ||
+  import.meta.env.VITE_PREVIEW_SINGLE === '1'
+
 const router = createRouter({
   // 自动读取 vite.config.js 的 base（/dxckc/），换目录部署时只改那一处；
   // 单文件预览构建（vite.config.preview.js）使用 hash 路由，便于本地双击打开。
-  history: import.meta.env.VITE_PREVIEW_SINGLE === '1'
-    ? createWebHashHistory()
-    : createWebHistory(import.meta.env.BASE_URL),
+  history: isPreviewSingle ? createWebHashHistory() : createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior (to, from, savedPosition) {
     if (to.hash) return { el: to.hash, behavior: 'smooth' }

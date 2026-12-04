@@ -10,12 +10,13 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import SiteNav from '@/components/SiteNav.vue'
 import RobotPet from '@/components/RobotPet.vue'
 
 const route = useRoute()
+const router = useRouter()
 const barVisible = ref(false)
 let barTimer = null
 
@@ -29,6 +30,35 @@ watch(
     }, 520)
   }
 )
+
+/* 站内绝对路径链接统一交给路由处理：
+   避免部署在 /dxckcy/ 子目录时，页面内容里的 href="/xxx" 跳到站点根目录导致 404 空白 */
+const base = import.meta.env.BASE_URL
+
+function normalizePath (path) {
+  if (base !== '/' && path.startsWith(base)) {
+    return `/${path.slice(base.length)}`
+  }
+  return path
+}
+
+function onDocumentClick (event) {
+  if (event.defaultPrevented) return
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const link = event.target?.closest?.('a')
+  if (!link) return
+  if (link.target && link.target !== '_self') return
+  if (link.hasAttribute('download')) return
+  const href = link.getAttribute('href')
+  if (!href || !href.startsWith('/') || href.startsWith('//')) return
+  const url = new URL(link.href)
+  if (url.origin !== window.location.origin) return
+  event.preventDefault()
+  router.push(normalizePath(url.pathname) + url.search + url.hash)
+}
+
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <style>

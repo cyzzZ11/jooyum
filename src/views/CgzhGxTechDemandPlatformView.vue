@@ -396,23 +396,9 @@ onMounted(() => {
   }
   tagInput?.addEventListener('keydown', onTagKeydown)
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.animation = 'page--cgzh-gx-tech-demand-platform-fadeInUp 0.5s ease-out forwards'
-      }
-    })
-  }, { threshold: 0.1 })
-
-  document.querySelectorAll('.category-card, .demand-card, .stat-item').forEach((el) => {
-    el.style.opacity = '0'
-    observer.observe(el)
-  })
-
   cleanup = () => {
     modal?.removeEventListener('click', onOverlay)
     tagInput?.removeEventListener('keydown', onTagKeydown)
-    observer.disconnect()
     document.body.style.overflow = ''
   }
 })

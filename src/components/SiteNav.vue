@@ -76,6 +76,9 @@
             <a href="/platform-index" class="site-nav__dropdown-item" role="menuitem">
               <span>高能级平台介绍</span>
             </a>
+            <a href="/digital-twin" class="site-nav__dropdown-item" role="menuitem">
+              <span>科创源数字孪生</span>
+            </a>
             <a href="/tech-manager-intro" class="site-nav__dropdown-item" role="menuitem">
               <span>技术经理团队</span>
             </a>

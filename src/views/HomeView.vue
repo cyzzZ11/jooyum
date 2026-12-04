@@ -1041,35 +1041,25 @@
               <!-- 第一块：四列 grid（品牌 + 快速链接 + 关于我们 + 联系我们） -->
               <div class="footer__grid">
                 <div class="footer__brand">
-                  <div class="footer__logo-mark">
-                    <svg viewBox="0 0 32 32" fill="none">
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r="14"
-                        stroke="url(#footerLogoGrad)"
-                        stroke-width="2"
-                      />
-                      <path
-                        d="M10 16L14 20L22 12"
-                        stroke="url(#footerLogoGrad)"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                      <defs>
-                        <linearGradient id="footerLogoGrad" x1="0" y1="0" x2="32" y2="32">
-                          <stop offset="0%" stop-color="#38bdf8" />
-                          <stop offset="100%" stop-color="#6366f1" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
+                  <img
+                    class="footer__logo-img"
+                    src="https://www.sjdxckcy.com/assets/sjdxckcy-Bjv9YgYF.png"
+                    alt="松江大学城科创源"
+                    @error="($event.target.style.display = 'none')"
+                  />
+                  <div class="footer__slogan">
+                    <span class="footer__slogan-line" aria-hidden="true"></span>
+                    <span class="footer__slogan-text">开放共享赋能</span>
+                    <span class="footer__slogan-dot">·</span>
+                    <span class="footer__slogan-text">创新创业筑梦</span>
+                    <span class="footer__slogan-line" aria-hidden="true"></span>
                   </div>
-                  <h4 class="footer__name">松江大学城科创源</h4>
-                  <p class="footer__desc">
-                    服务科技成果转化的沃土
-                    <br />汇聚创新创业的热土 · 开放共享的乐土
-                  </p>
+                  <div class="footer__friend">
+                    <span class="footer__friend-label">友情链接</span>
+                    <a href="https://fgw.sh.gov.cn" target="_blank" rel="noopener">上海市发改委</a>
+                    <a href="https://jyj.sh.gov.cn" target="_blank" rel="noopener">上海市教委</a>
+                    <a href="https://stcsm.sh.gov.cn" target="_blank" rel="noopener">上海市科委</a>
+                  </div>
                 </div>
                 <div class="footer__col">
                   <h5 class="footer__title">快速链接</h5>
@@ -1139,29 +1129,6 @@
                       松江区文汇路 699 号德稻大师楼 11 层
                     </li>
                   </ul>
-                </div>
-              </div>
-
-              <!-- 中间：老站品牌大图 + slogan + 友情链接 -->
-              <div class="footer__header">
-                <img
-                  class="footer__logo-img"
-                  src="https://www.sjdxckcy.com/assets/sjdxckcy-Bjv9YgYF.png"
-                  alt="松江大学城科创源"
-                  @error="($event.target.style.display = 'none')"
-                />
-                <div class="footer__slogan">
-                  <span class="footer__slogan-line" aria-hidden="true"></span>
-                  <span class="footer__slogan-text">开放共享赋能</span>
-                  <span class="footer__slogan-dot">·</span>
-                  <span class="footer__slogan-text">创新创业筑梦</span>
-                  <span class="footer__slogan-line" aria-hidden="true"></span>
-                </div>
-                <div class="footer__friend">
-                  <span class="footer__friend-label">友情链接</span>
-                  <a href="https://fgw.sh.gov.cn" target="_blank" rel="noopener">上海市发改委</a>
-                  <a href="https://jyj.sh.gov.cn" target="_blank" rel="noopener">上海市教委</a>
-                  <a href="https://stcsm.sh.gov.cn" target="_blank" rel="noopener">上海市科委</a>
                 </div>
               </div>
 
@@ -2232,10 +2199,10 @@ useTiltCards('.stat-card, .uni-card, .case-card')
   background: #0f172a !important;
   color: #e6eefb;
 }
-.footer :is(.footer__name, .footer__title) {
+.footer .footer__title {
   color: #e6eefb;
 }
-.footer :is(.footer__desc, .footer__slogan-text, .footer__friend, .footer__links a, .footer__contact li, .footer__row) {
+.footer :is(.footer__slogan-text, .footer__friend, .footer__links a, .footer__contact li, .footer__row) {
   color: #9fb3cc;
 }
 .footer .footer__links a:hover,
@@ -2246,37 +2213,31 @@ useTiltCards('.stat-card, .uni-card, .case-card')
 /* ---- 中间：四列 grid ---- */
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  grid-template-columns: 2.6fr 1fr 1fr 1.3fr;
   gap: 40px;
-  padding: 0 0 20px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+  padding: 0 0 26px;
+  margin-bottom: 0;
+  border-bottom: none;
 }
 .footer__brand {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
 }
-.footer__logo-mark {
-  width: 40px;
-  height: 40px;
+.footer__brand .footer__logo-img {
+  height: 56px;
 }
-.footer__logo-mark svg {
-  width: 100%;
-  height: 100%;
-}
-.footer__name {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: 0.5px;
-  margin: 0;
-}
-.footer__desc {
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin: 0;
+/* 桌面/平板保持「品牌 + 三列」并排；移动端再堆叠 */
+@media (min-width: 769px) {
+  .footer__grid {
+    grid-template-columns: 2.6fr 1fr 1fr 1.3fr;
+  }
+  .footer__brand {
+    grid-column: auto;
+    max-width: none;
+  }
 }
 .footer__col {
   display: flex;
@@ -2334,14 +2295,7 @@ useTiltCards('.stat-card, .uni-card, .case-card')
   opacity: 0.85;
 }
 
-/* ---- 页脚顶部：logo + slogan + 友情链接，与老站一致 ---- */
-.footer__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 18px;
-}
+/* ---- 页脚品牌区：logo + slogan + 友情链接（位于左侧第一列） ---- */
 .footer__logo-img {
   height: 52px;
   width: auto;
@@ -2352,14 +2306,17 @@ useTiltCards('.stat-card, .uni-card, .case-card')
 .footer__slogan {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 11px;
   color: var(--text-secondary);
-  letter-spacing: 1.2px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 .footer__slogan-line {
   display: inline-block;
-  width: 36px;
+  width: 18px;
   height: 1px;
   background: var(--border-glow);
   opacity: 0.5;
@@ -2372,11 +2329,12 @@ useTiltCards('.stat-card, .uni-card, .case-card')
 }
 .footer__friend {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 14px;
-  justify-content: center;
+  gap: 6px 14px;
+  justify-content: flex-start;
   font-size: 12px;
+  line-height: 1.8;
   color: var(--text-secondary);
 }
 .footer__friend-label {
@@ -3153,6 +3111,98 @@ useTiltCards('.stat-card, .uni-card, .case-card')
 .page--home.fp-on .fp-track > .fp-section::-webkit-scrollbar {
   width: 0;
   height: 0;
+}
+
+/* ===== Apple 式分屏进场编排：每次切屏，标题与内容分层浮现 ===== */
+/* 注意：不要给非当前屏内容设置常驻 opacity:0，
+   否则切屏瞬间离场屏内容会先消失，造成一帧白屏。
+   这里只在 .is-current 上挂动画，离场后动画移除、内容自然恢复可见。 */
+.page--home.fp-on .fp-section.is-current > .container > * {
+  animation: fp-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.page--home.fp-on .fp-section.is-current > .container > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.page--home.fp-on .fp-section.is-current > .container > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.page--home.fp-on .fp-section.is-current > .container > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.page--home.fp-on .fp-section.is-current > .container > *:nth-child(5) {
+  animation-delay: 0.24s;
+}
+@keyframes fp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 标题略微延迟，形成「先标题后内容」的层次 */
+.page--home.fp-on .fp-section.is-current .section-header__title,
+.page--home.fp-on .fp-section.is-current .section-title {
+  animation: fp-title 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes fp-title {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 -8% 0);
+  }
+}
+
+/* 卡片逐个浮现 */
+.page--home.fp-on .fp-section.is-current .activity-card,
+.page--home.fp-on .fp-section.is-current .news-side__item,
+.page--home.fp-on .fp-section.is-current .partner-item {
+  animation: fp-card 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.page--home.fp-on .fp-section.is-current .activity-card:nth-child(1),
+.page--home.fp-on .fp-section.is-current .news-side__item:nth-child(1),
+.page--home.fp-on .fp-section.is-current .partner-item:nth-child(1) { animation-delay: 0.08s; }
+.page--home.fp-on .fp-section.is-current .activity-card:nth-child(2),
+.page--home.fp-on .fp-section.is-current .news-side__item:nth-child(2),
+.page--home.fp-on .fp-section.is-current .partner-item:nth-child(2) { animation-delay: 0.14s; }
+.page--home.fp-on .fp-section.is-current .activity-card:nth-child(3),
+.page--home.fp-on .fp-section.is-current .news-side__item:nth-child(3),
+.page--home.fp-on .fp-section.is-current .partner-item:nth-child(3) { animation-delay: 0.2s; }
+.page--home.fp-on .fp-section.is-current .activity-card:nth-child(4),
+.page--home.fp-on .fp-section.is-current .news-side__item:nth-child(4),
+.page--home.fp-on .fp-section.is-current .partner-item:nth-child(4) { animation-delay: 0.26s; }
+.page--home.fp-on .fp-section.is-current .activity-card:nth-child(5),
+.page--home.fp-on .fp-section.is-current .news-side__item:nth-child(5) { animation-delay: 0.32s; }
+.page--home.fp-on .fp-section.is-current .activity-card:nth-child(6),
+.page--home.fp-on .fp-section.is-current .news-side__item:nth-child(6) { animation-delay: 0.38s; }
+@keyframes fp-card {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page--home.fp-on .fp-section.is-current > .container > *,
+  .page--home.fp-on .fp-section.is-current .section-header__title,
+  .page--home.fp-on .fp-section.is-current .section-title,
+  .page--home.fp-on .fp-section.is-current .activity-card,
+  .page--home.fp-on .fp-section.is-current .news-side__item,
+  .page--home.fp-on .fp-section.is-current .partner-item {
+    animation: none;
+  }
 }
 
 /* 装饰光晕改为背景，避免伪元素撑大滚动高度 */
