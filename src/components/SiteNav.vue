@@ -2,12 +2,12 @@
   <header class="site-nav" :class="{ 'site-nav--light': navLight }">
     <div class="site-nav__inner">
       <div class="site-nav__brand">
-        <a href="/" class="site-nav__logo" aria-label="松江大学城科创源 首页">
+        <a :href="baseUrl" class="site-nav__logo" aria-label="松江大学城科创源 首页">
           <img :src="`${baseUrl}logo.png`" alt="松江大学城科创源" />
         </a>
       </div>
 
-      <nav class="site-nav__menu" :class="{ 'is-open': menuOpen }" aria-label="全站导航">
+      <nav class="site-nav__menu" :class="{ 'is-open': menuOpen }" aria-label="全站导航" @click="onNavClick">
         <div
           class="site-nav__item site-nav__item--dropdown"
           :class="{ 'is-open': openDropdown === 'cgzh' }"
@@ -166,14 +166,27 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from '@/composables/useTheme'
 
 const baseUrl = import.meta.env.BASE_URL
 const { isDark, toggleTheme } = useTheme()
 
 const route = useRoute()
+const router = useRouter()
 const activePath = ref(route.path)
+
+/* 导航内使用站点内绝对路径，点击交由路由处理，避免部署在子目录时跳到站点根路径 */
+function onNavClick (event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+  const link = event.target.closest('a')
+  if (!link) return
+  const href = link.getAttribute('href')
+  if (!href || !href.startsWith('/')) return
+  event.preventDefault()
+  closeAll()
+  router.push(href)
+}
 
 /* 支持深色主题的页面；其余页面强制浅色，导航也同步保持浅色，避免深色导航压在浅色页面上 */
 const DARK_PAGE_PATHS = [

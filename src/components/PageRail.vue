@@ -98,9 +98,10 @@ defineExpose({ activeId })
   border-radius: 14px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background: rgba(10, 18, 32, 0.38);
-  border: 1px solid rgba(103, 232, 249, 0.12);
-  box-shadow: 0 12px 40px -24px rgba(56, 189, 248, 0.45);
+  /* 使用它的页面均为浅色内容，侧边栏固定浅色玻璃底，不再跟随全局深浅主题 */
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(2, 132, 199, 0.16);
+  box-shadow: 0 12px 32px -20px rgba(2, 132, 199, 0.3);
   pointer-events: auto;
 }
 
@@ -111,7 +112,7 @@ defineExpose({ activeId })
   gap: 10px;
   padding: 6px 12px 6px 8px;
   border-radius: 999px;
-  color: rgba(226, 232, 240, 0.55);
+  color: rgba(71, 85, 105, 0.72);
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
@@ -121,14 +122,14 @@ defineExpose({ activeId })
 }
 
 .page-rail__item:hover {
-  color: #e2e8f0;
+  color: #0f172a;
 }
 
 .page-rail__idx {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: rgba(148, 163, 184, 0.6);
+  color: rgba(100, 116, 139, 0.58);
   font-variant-numeric: tabular-nums;
 }
 
@@ -136,63 +137,26 @@ defineExpose({ activeId })
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(100, 116, 139, 0.42);
   transition: background 220ms ease, box-shadow 220ms ease, transform 220ms ease;
   flex-shrink: 0;
 }
 
 .page-rail__item.active {
-  color: #e2f0fb;
-  background: rgba(14, 165, 233, 0.12);
+  color: #0c4a6e;
+  background: rgba(14, 165, 233, 0.1);
   padding-right: 18px;
   padding-left: 12px;
 }
 
 .page-rail__item.active .page-rail__idx {
-  color: rgba(103, 232, 249, 0.9);
-}
-
-.page-rail__item.active .page-rail__dot {
-  background: #67e8f9;
-  box-shadow: 0 0 10px rgba(103, 232, 249, 0.8);
-  transform: scale(1.35);
-}
-
-/* 浅色主题 */
-:global(.theme-light) .page-rail {
-  background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(14, 165, 233, 0.16);
-  box-shadow: 0 12px 40px -24px rgba(2, 132, 199, 0.35);
-}
-
-:global(.theme-light) .page-rail__item {
-  color: rgba(71, 85, 105, 0.65);
-}
-
-:global(.theme-light) .page-rail__item:hover {
-  color: #0f172a;
-}
-
-:global(.theme-light) .page-rail__idx {
-  color: rgba(100, 116, 139, 0.55);
-}
-
-:global(.theme-light) .page-rail__dot {
-  background: rgba(100, 116, 139, 0.4);
-}
-
-:global(.theme-light) .page-rail__item.active {
-  color: #0c4a6e;
-  background: rgba(14, 165, 233, 0.1);
-}
-
-:global(.theme-light) .page-rail__item.active .page-rail__idx {
   color: rgba(2, 132, 199, 0.9);
 }
 
-:global(.theme-light) .page-rail__item.active .page-rail__dot {
+.page-rail__item.active .page-rail__dot {
   background: #0ea5e9;
-  box-shadow: 0 0 10px rgba(14, 165, 233, 0.45);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+  transform: scale(1.35);
 }
 
 /* 窄屏隐藏（或收起） */
