@@ -807,7 +807,14 @@
 
               <div class="about-body">
                 <!-- 手绘风大学城地图：5.5km² · 8 所高校 -->
-                <div class="campus-map">
+                <div
+                  class="campus-map"
+                  :class="`map-stage-${mapStage}`"
+                  :style="mapTilt"
+                  @pointermove="onMapMove"
+                  @pointerenter="pauseMap"
+                  @pointerleave="resetMap"
+                >
                   <svg
                     class="campus-map__art"
                     viewBox="0 0 640 420"
@@ -826,12 +833,21 @@
                     <rect width="640" height="420" fill="url(#mapDots)" />
                     <!-- 核心区边界（手绘虚线） -->
                     <path
+                      class="map-core"
+                      :class="{ 'is-lit': mapStage === 1 }"
                       d="M 62 116 C 118 62 232 44 352 58 C 452 70 566 104 588 186 C 610 266 542 330 428 352 C 320 372 178 366 108 306 C 58 264 26 160 62 116 Z"
                       fill="url(#mapLand)"
                       stroke="rgba(14,165,233,0.45)"
                       stroke-width="1.8"
                       stroke-dasharray="8 7"
                       stroke-linejoin="round"
+                    />
+                    <circle
+                      class="map-orbit"
+                      :class="{ active: mapStage === 1 }"
+                      cx="312"
+                      cy="206"
+                      r="118"
                     />
                     <!-- 河道（手绘双线） -->
                     <path
@@ -842,6 +858,8 @@
                       stroke-linecap="round"
                     />
                     <path
+                      class="map-river"
+                      :class="{ 'is-lit': mapStage === 2 }"
                       d="M 26 318 C 108 300 168 336 246 316 C 322 296 378 258 466 274 C 528 286 586 302 626 288"
                       fill="none"
                       stroke="rgba(56,189,248,0.45)"
@@ -922,6 +940,30 @@
                   <span class="campus-map__legend">
                     8 所高校 · 12 万余名师生 · 5.5 平方公里
                   </span>
+
+                  <span class="map-stage__scan" aria-hidden="true"></span>
+                  <div class="map-stage">
+                    <div class="map-stage__row">
+                      <span class="map-stage__index">0{{ mapStage + 1 }} / 03</span>
+                      <span class="map-stage__name">{{ mapStages[mapStage].label }}</span>
+                    </div>
+                    <div class="map-stage__row">
+                      <strong class="map-stage__kpi">{{ mapStages[mapStage].kpi }}</strong>
+                      <span class="map-stage__unit">{{ mapStages[mapStage].unit }}</span>
+                    </div>
+                    <div class="map-stage__dots" role="tablist" aria-label="地图视角">
+                      <button
+                        v-for="(stage, i) in mapStages"
+                        :key="stage.label"
+                        type="button"
+                        :class="{ active: mapStage === i }"
+                        :aria-label="stage.label"
+                        :aria-selected="mapStage === i"
+                        role="tab"
+                        @click="setMapStage(i)"
+                      ></button>
+                    </div>
+                  </div>
                 </div>
 
               <div class="about-stats">
@@ -1032,8 +1074,152 @@
             </div>
           </section>
 
+          <!-- 科创源坐标：2.5D 地图 + 滚动叙事 -->
+          <section
+            class="coord-section fp-section"
+            id="coordinate"
+            :class="['coord-stage-' + (coordStage + 1), { 'is-current': fpIndex === 3 }]"
+            :style="{
+              '--coord-progress': coordProgress,
+              '--coord-mx': coordMouse.x,
+              '--coord-my': coordMouse.y,
+            }"
+            @scroll.passive="onCoordScroll"
+          >
+            <div class="coord-inner">
+              <div class="coord-head">
+                <div class="coord-head__meta">
+                  <span class="coord-head__index">04</span>
+                  <span class="coord-head__eyebrow">LOCATION</span>
+                </div>
+                <h2 class="coord-head__title">科创源坐标</h2>
+                <p class="coord-head__desc">
+                  以松江大学城为原点，8 所高校环绕、5.5 平方公里核心区，一个校企地协同的创新坐标在此展开。
+                </p>
+              </div>
+
+              <div class="coord-layout">
+                <div class="coord-media">
+                  <div
+                    class="coord-frame"
+                    @pointermove="onCoordMove"
+                    @pointerleave="onCoordLeave"
+                  >
+                    <span class="coord-glow" aria-hidden="true"></span>
+
+                    <svg class="coord-svg" viewBox="0 0 560 420" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="coordGround" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="rgba(56,189,248,0.2)" />
+                          <stop offset="100%" stop-color="rgba(99,102,241,0.12)" />
+                        </linearGradient>
+                        <linearGradient id="coordTop" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#bae6fd" />
+                          <stop offset="100%" stop-color="#7dd3fc" />
+                        </linearGradient>
+                        <linearGradient id="coordLeft" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#38bdf8" />
+                          <stop offset="100%" stop-color="#0284c7" />
+                        </linearGradient>
+                        <linearGradient id="coordRight" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#0ea5e9" />
+                          <stop offset="100%" stop-color="#075985" />
+                        </linearGradient>
+                        <linearGradient id="coordCoreTop" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#e0f2fe" />
+                          <stop offset="100%" stop-color="#67e8f9" />
+                        </linearGradient>
+                      </defs>
+
+                      <g class="coord-layer coord-layer--deep">
+                        <polygon
+                          class="coord-ground"
+                          points="280,78 516,198 280,338 44,198"
+                        />
+                        <polygon
+                          class="coord-core-area"
+                          points="280,120 446,204 280,300 114,204"
+                        />
+                        <path class="coord-grid" d="M280 78 280 338M44 198 516 198M160 140 400 320M400 140 160 320" />
+                      </g>
+
+                      <g class="coord-layer coord-layer--mid">
+                        <path class="coord-road" d="M116 152 444 320" />
+                        <path class="coord-road" d="M444 156 116 320" />
+                        <path class="coord-river" d="M58 300 C 180 282 268 326 404 300 C 462 290 498 298 522 292" />
+
+                        <g
+                          v-for="(b, i) in coordBlocks"
+                          :key="b.name"
+                          class="uni"
+                          :style="{ '--i': i }"
+                        >
+                          <polygon class="uni-right" :points="b.right" />
+                          <polygon class="uni-left" :points="b.left" />
+                          <polygon class="uni-top" :points="b.top" />
+                        </g>
+
+                        <g class="coord-core">
+                          <polygon class="core-right" :points="coordCore.right" />
+                          <polygon class="core-left" :points="coordCore.left" />
+                          <polygon class="core-top" :points="coordCore.top" />
+                        </g>
+                      </g>
+
+                      <g class="coord-layer coord-layer--near">
+                        <g class="coord-net">
+                          <line
+                            v-for="b in coordBlocks"
+                            :key="`net-${b.name}`"
+                            x1="280"
+                            y1="214"
+                            :x2="b.x"
+                            :y2="b.y - b.h"
+                          />
+                        </g>
+                        <g class="coord-orbit">
+                          <ellipse cx="280" cy="234" rx="152" ry="54" />
+                          <ellipse cx="280" cy="234" rx="108" ry="36" />
+                        </g>
+                        <g
+                          v-for="(b, i) in coordBlocks"
+                          :key="`label-${b.name}`"
+                          class="uni-label"
+                          :style="{ '--i': i }"
+                        >
+                          <text :x="b.x" :y="b.y - b.h - 13" text-anchor="middle">{{ b.name }}</text>
+                        </g>
+                      </g>
+                    </svg>
+
+                    <span class="coord-scan" aria-hidden="true"></span>
+                    <span class="coord-badge">0{{ coordStage + 1 }} / 03</span>
+                    <div class="coord-meta">
+                      <strong>{{ coordStages[coordStage].kpi }}</strong>
+                      <span>{{ coordStages[coordStage].unit }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="coord-steps">
+                  <article
+                    v-for="(stage, i) in coordStages"
+                    :key="stage.title"
+                    class="coord-step"
+                    :class="{ active: coordStage === i }"
+                  >
+                    <span class="coord-step__index">0{{ i + 1 }}</span>
+                    <h3>{{ stage.title }}</h3>
+                    <p>{{ stage.desc }}</p>
+                    <span class="coord-step__line" aria-hidden="true"></span>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- 页脚 -->
-          <footer class="footer fp-section" id="contact" :class="{ 'is-current': fpIndex === 3 }">
+          <footer class="footer fp-section" id="contact" :class="{ 'is-current': fpIndex === 4 }">
             <div class="footer__giant" aria-hidden="true">
               <!-- <span>松江大学城科创源</span> -->
             </div>
@@ -1198,8 +1384,156 @@ const fpSections = [
   // { id: 'globe', label: '科创源' }, // 暂时隐藏
   { id: 'startup', label: '活动报名' },
   { id: 'about', label: '关于我们' },
+  { id: 'coordinate', label: '科创源坐标' },
   { id: 'contact', label: '联系我们' },
 ]
+
+/* ===== 科创源坐标：2.5D 地图滚动叙事 ===== */
+const coordStages = [
+  {
+    title: '坐标 · 松江大学城',
+    desc: '8 所高校沿文汇路集聚，12 万余名师生在此学习生活，形成 5.5 平方公里的高密度创新城区。',
+    kpi: '8 所',
+    unit: '高校环绕'
+  },
+  {
+    title: '载体 · 科创源双空间',
+    desc: '运营德稻大师楼 11 层与泰晤士创意设计产业源，提供规划展示、公共服务与优质办公空间。',
+    kpi: '2 处',
+    unit: '核心载体空间'
+  },
+  {
+    title: '生态 · 校企地协同',
+    desc: '500+ 合作企业通过双向发榜、技术经理人与产业基金深度链接，让需求与成果在坐标内快速相遇。',
+    kpi: '500+',
+    unit: '合作企业'
+  }
+]
+
+function isoBlock (x, y, h, w = 24) {
+  const d = w * 0.45
+  return {
+    top: `${x},${y - h - d} ${x + w},${y - h} ${x},${y - h + d} ${x - w},${y - h}`,
+    left: `${x - w},${y - h} ${x},${y - h + d} ${x},${y + d} ${x - w},${y}`,
+    right: `${x},${y - h + d} ${x + w},${y - h} ${x + w},${y} ${x},${y + d}`
+  }
+}
+
+const coordBlocks = [
+  { name: '上外', x: 168, y: 196, h: 30 },
+  { name: '东华', x: 226, y: 160, h: 36 },
+  { name: '对外经贸', x: 322, y: 150, h: 32 },
+  { name: '工程大', x: 396, y: 178, h: 36 },
+  { name: '立信', x: 430, y: 232, h: 30 },
+  { name: '视觉', x: 372, y: 282, h: 34 },
+  { name: '体育', x: 296, y: 304, h: 28 },
+  { name: '华政', x: 192, y: 272, h: 32 }
+].map((b) => ({ ...b, ...isoBlock(b.x, b.y, b.h) }))
+
+const coordCore = { x: 280, y: 226, h: 92, ...isoBlock(280, 226, 92, 34) }
+
+const coordStage = ref(0)
+const coordProgress = ref(0)
+const coordMouse = ref({ x: 0, y: 0 })
+let coordTicking = false
+let coordEl = null
+
+function updateCoord () {
+  if (!coordEl) coordEl = document.getElementById('coordinate')
+  if (!coordEl) return
+  let progress = 0
+  if (fpEnabled.value) {
+    const max = coordEl.scrollHeight - coordEl.clientHeight
+    progress = max > 0 ? coordEl.scrollTop / max : 0
+  } else {
+    const rect = coordEl.getBoundingClientRect()
+    progress = Math.min(
+      Math.max((window.innerHeight * 0.5 - rect.top) / Math.max(rect.height, 1), 0),
+      1
+    )
+  }
+  coordProgress.value = Math.round(progress * 1000) / 1000
+  const next = Math.min(coordStages.length - 1, Math.floor(progress * coordStages.length))
+  if (coordStage.value !== next) coordStage.value = next
+}
+
+function onCoordScroll () {
+  if (coordTicking) return
+  coordTicking = true
+  requestAnimationFrame(() => {
+    updateCoord()
+    coordTicking = false
+  })
+}
+
+function onCoordMove (event) {
+  if (reduceHomeMotion) return
+  const rect = event.currentTarget.getBoundingClientRect()
+  coordMouse.value = {
+    x: (event.clientX - rect.left) / rect.width - 0.5,
+    y: (event.clientY - rect.top) / rect.height - 0.5
+  }
+}
+
+function onCoordLeave () {
+  coordMouse.value = { x: 0, y: 0 }
+}
+
+watch(fpIndex, (i) => {
+  if (i === 3) requestAnimationFrame(updateCoord)
+})
+
+/* ===== 关于我们：校园地图分镜（三视角自动轮播 + 鼠标倾斜） ===== */
+const mapStages = [
+  { label: '高校分布', kpi: '8 所', unit: '高校集聚' },
+  { label: '创新载体', kpi: '5.5 km²', unit: '核心区空间' },
+  { label: '产业生态', kpi: '500+', unit: '合作企业' },
+]
+const mapStage = ref(0)
+const mapTilt = ref({})
+let mapTimer = null
+const reduceHomeMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function stopMapTimer () {
+  if (mapTimer) {
+    clearInterval(mapTimer)
+    mapTimer = null
+  }
+}
+
+function startMapTimer () {
+  stopMapTimer()
+  if (reduceHomeMotion) return
+  mapTimer = setInterval(() => {
+    mapStage.value = (mapStage.value + 1) % mapStages.length
+  }, 4800)
+}
+
+function setMapStage (index) {
+  mapStage.value = index
+  startMapTimer()
+}
+
+function pauseMap () {
+  stopMapTimer()
+}
+
+function onMapMove (event) {
+  if (reduceHomeMotion) return
+  const rect = event.currentTarget.getBoundingClientRect()
+  const x = (event.clientX - rect.left) / rect.width - 0.5
+  const y = (event.clientY - rect.top) / rect.height - 0.5
+  mapTilt.value = {
+    transform: `perspective(1100px) rotateX(${(-y * 2.2).toFixed(2)}deg) rotateY(${(x * 2.6).toFixed(2)}deg)`
+  }
+}
+
+function resetMap () {
+  mapTilt.value = { transform: '' }
+  startMapTimer()
+}
 
 // 首屏新闻（时间轴）
 const newsItems = [
@@ -1419,6 +1753,11 @@ onMounted(() => {
 
   footerEl = document.querySelector('.footer')
   window.addEventListener('mousemove', onFooterMove, { passive: true })
+
+  startMapTimer()
+  window.addEventListener('scroll', onCoordScroll, { passive: true })
+  window.addEventListener('resize', onCoordScroll, { passive: true })
+  updateCoord()
 })
 
 onBeforeUnmount(() => {
@@ -1426,7 +1765,11 @@ onBeforeUnmount(() => {
   globeEl?.removeEventListener('wheel', onGlobeWheel)
   window.removeEventListener('scroll', syncGlobe)
   window.removeEventListener('mousemove', onFooterMove)
+  window.removeEventListener('scroll', onCoordScroll)
+  window.removeEventListener('resize', onCoordScroll)
   footerEl = null
+  coordEl = null
+  stopMapTimer()
 })
 
 const progressValue = computed(() => {
@@ -2307,16 +2650,16 @@ useTiltCards('.stat-card, .uni-card, .case-card')
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  justify-content: flex-start;
-  gap: 6px;
-  font-size: 11px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
   color: var(--text-secondary);
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 .footer__slogan-line {
   display: inline-block;
-  width: 18px;
+  width: 22px;
   height: 1px;
   background: var(--border-glow);
   opacity: 0.5;
@@ -2332,7 +2675,7 @@ useTiltCards('.stat-card, .uni-card, .case-card')
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 6px 14px;
-  justify-content: flex-start;
+  justify-content: center;
   font-size: 12px;
   line-height: 1.8;
   color: var(--text-secondary);
@@ -4597,6 +4940,661 @@ useTiltCards('.stat-card, .uni-card, .case-card')
   border: 1px solid var(--border-light);
   border-radius: 999px;
   backdrop-filter: blur(6px);
+}
+
+/* ===== 校园地图分镜动效 ===== */
+.campus-map {
+  transition: transform 380ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 380ms ease,
+    border-color 380ms ease;
+  will-change: transform;
+}
+
+.campus-map:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-medium);
+}
+
+.map-stage__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.09) 55%, transparent);
+  animation: mapScan 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mapScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(320%);
+  }
+}
+
+.map-stage {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  min-width: 148px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+}
+
+.map-stage__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.map-stage__index {
+  color: var(--accent-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.map-stage__name {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.map-stage__kpi {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.map-stage__unit {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.map-stage__dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.map-stage__dots button {
+  width: 16px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--border-light);
+  transition: width 300ms ease, background 300ms ease;
+}
+
+.map-stage__dots button.active {
+  width: 26px;
+  background: var(--accent-gradient);
+}
+
+.map-core {
+  transition: stroke 500ms ease, filter 500ms ease;
+}
+
+.map-core.is-lit {
+  stroke: rgba(56, 189, 248, 0.9);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+}
+
+.map-river {
+  transition: stroke 500ms ease;
+}
+
+.map-river.is-lit {
+  stroke: rgba(125, 211, 252, 0.95);
+  animation: mapFlow 1.8s linear infinite;
+}
+
+@keyframes mapFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.map-orbit {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.4);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 500ms ease;
+}
+
+.map-orbit.active {
+  opacity: 0.85;
+  animation: mapOrbitPulse 3s ease-in-out infinite;
+}
+
+@keyframes mapOrbitPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+.map-stage-0 .map-pin__dot {
+  animation: mapPing 2.6s ease-in-out infinite;
+}
+
+.map-stage-0 .map-pin:nth-of-type(2n) .map-pin__dot {
+  animation-delay: 0.7s;
+}
+
+.map-stage-0 .map-pin:nth-of-type(3n) .map-pin__dot {
+  animation-delay: 1.3s;
+}
+
+@keyframes mapPing {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(56, 189, 248, 0.04);
+  }
+}
+
+@media (max-width: 640px) {
+  .campus-map__legend {
+    display: none;
+  }
+
+  .map-stage {
+    right: 8px;
+    bottom: 8px;
+    min-width: 128px;
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-stage__scan,
+  .map-stage-0 .map-pin__dot,
+  .map-orbit.active,
+  .map-river.is-lit {
+    animation: none;
+  }
+
+  .campus-map {
+    transition: none;
+  }
+}
+
+/* ===== 科创源坐标：2.5D 地图 + 滚动叙事 ===== */
+.coord-section {
+  background-image: radial-gradient(circle at 86% 2%, rgba(56, 189, 248, 0.12), transparent 40%),
+    radial-gradient(circle at 4% 96%, rgba(99, 102, 241, 0.09), transparent 38%);
+  background-repeat: no-repeat;
+}
+
+.coord-inner {
+  max-width: 1200px;
+  min-height: 235vh;
+  margin: 0 auto;
+  padding: clamp(72px, 9vh, 96px) 48px 10vh;
+}
+
+.coord-head {
+  max-width: 620px;
+}
+
+.coord-head__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.coord-head__index {
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.coord-head__eyebrow {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+}
+
+.coord-head__title {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.coord-head__desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.coord-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(28px, 5vh, 56px);
+}
+
+.coord-media {
+  position: sticky;
+  top: 4vh;
+}
+
+.coord-frame {
+  position: relative;
+  height: min(56vh, 520px);
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 26px;
+  background: radial-gradient(circle at 76% 0%, rgba(56, 189, 248, 0.16), transparent 52%),
+    linear-gradient(165deg, #0c1a2e, #060f1c 72%);
+  box-shadow: 0 36px 80px -48px rgba(2, 132, 199, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  perspective: 1100px;
+}
+
+.coord-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.1), transparent 62%);
+  pointer-events: none;
+}
+
+.coord-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.coord-layer {
+  transition: transform 280ms ease-out;
+}
+
+.coord-layer--deep {
+  transform: translate3d(
+    calc(var(--coord-mx, 0) * 6px),
+    calc(var(--coord-progress, 0) * -16px + var(--coord-my, 0) * 4px),
+    0
+  );
+}
+
+.coord-layer--mid {
+  transform: translate3d(
+    calc(var(--coord-mx, 0) * 12px),
+    calc(var(--coord-progress, 0) * -32px + var(--coord-my, 0) * 8px),
+    0
+  );
+}
+
+.coord-layer--near {
+  transform: translate3d(
+    calc(var(--coord-mx, 0) * 20px),
+    calc(var(--coord-progress, 0) * -52px + var(--coord-my, 0) * 14px),
+    0
+  );
+}
+
+.coord-ground {
+  fill: url(#coordGround);
+  stroke: rgba(56, 189, 248, 0.32);
+  stroke-width: 1.2;
+}
+
+.coord-core-area {
+  fill: rgba(56, 189, 248, 0.06);
+  stroke: rgba(125, 211, 252, 0.28);
+  stroke-dasharray: 7 7;
+}
+
+.coord-grid {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.1);
+  stroke-width: 1;
+}
+
+.coord-road {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+
+.coord-river {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.35);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.uni-right {
+  fill: url(#coordRight);
+}
+
+.uni-left {
+  fill: url(#coordLeft);
+}
+
+.uni-top {
+  fill: url(#coordTop);
+}
+
+.uni {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.uni-label {
+  opacity: 0.65;
+  transition: opacity 500ms ease;
+}
+
+.uni-label text {
+  fill: #c7ddf2;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+.core-right {
+  fill: url(#coordRight);
+}
+
+.core-left {
+  fill: url(#coordLeft);
+}
+
+.core-top {
+  fill: url(#coordCoreTop);
+}
+
+.coord-core {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1), filter 600ms ease;
+}
+
+.coord-net line {
+  stroke: rgba(125, 211, 252, 0);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 8;
+  transition: stroke 500ms ease;
+}
+
+.coord-orbit ellipse {
+  fill: none;
+  stroke: rgba(125, 211, 252, 0.5);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 500ms ease;
+}
+
+/* 第一幕：高校分布 */
+.coord-stage-1 .uni-label {
+  opacity: 1;
+}
+
+.coord-stage-1 .uni {
+  animation: coordUniFloat 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.18s);
+}
+
+@keyframes coordUniFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateY(-4px);
+    filter: brightness(1.16);
+  }
+}
+
+/* 第二幕：创新载体 */
+.coord-stage-2 .coord-core {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+}
+
+.coord-stage-2 .coord-road {
+  stroke: rgba(125, 211, 252, 0.55);
+  animation: coordRoadFlow 1.6s linear infinite;
+}
+
+@keyframes coordRoadFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.coord-stage-2 .coord-orbit ellipse {
+  opacity: 0.7;
+  animation: coordOrbitSpin 9s linear infinite;
+}
+
+@keyframes coordOrbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 第三幕：产业生态 */
+.coord-stage-3 .coord-net line {
+  stroke: rgba(125, 211, 252, 0.42);
+  animation: coordNetFlow 2.2s linear infinite;
+}
+
+@keyframes coordNetFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.coord-stage-3 .uni-top {
+  filter: brightness(1.1);
+}
+
+.coord-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.12) 55%, transparent);
+  animation: coordScan 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes coordScan {
+  0% {
+    transform: translateY(-40%);
+  }
+  100% {
+    transform: translateY(340%);
+  }
+}
+
+.coord-badge {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  padding: 5px 11px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 999px;
+  color: #7dd3fc;
+  background: rgba(7, 15, 27, 0.72);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+}
+
+.coord-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 36px 22px 18px;
+  background: linear-gradient(180deg, transparent, rgba(4, 10, 20, 0.92) 60%);
+}
+
+.coord-meta strong {
+  color: #f3f8ff;
+  font-size: 26px;
+}
+
+.coord-meta span {
+  color: #9db4cd;
+  font-size: 12px;
+}
+
+.coord-steps {
+  display: flex;
+  flex-direction: column;
+  padding: 6vh 0 12vh;
+}
+
+.coord-step {
+  position: relative;
+  display: flex;
+  min-height: 62vh;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 0 16px 30px;
+  border-left: 1px solid rgba(56, 189, 248, 0.15);
+  opacity: 0.32;
+  transform: translateY(8px);
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.coord-step.active {
+  opacity: 1;
+  transform: none;
+}
+
+.coord-step__index {
+  margin-bottom: 12px;
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.coord-step h3 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.25;
+}
+
+.coord-step p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.coord-step__line {
+  position: absolute;
+  left: -1px;
+  top: 40%;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #7dd3fc, #0284c7);
+  transition: top 550ms ease, height 550ms ease;
+}
+
+.coord-step.active .coord-step__line {
+  top: 16%;
+  height: 68%;
+}
+
+@media (max-width: 900px) {
+  .coord-inner {
+    min-height: 0;
+    padding: 88px 20px 8vh;
+  }
+
+  .coord-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .coord-media {
+    position: static;
+  }
+
+  .coord-frame {
+    height: 58vw;
+    min-height: 260px;
+  }
+
+  .coord-steps {
+    padding: 0;
+    gap: 18px;
+  }
+
+  .coord-step {
+    min-height: 0;
+    padding: 20px 0 20px 24px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .coord-step__line {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coord-layer {
+    transform: none !important;
+  }
+
+  .coord-scan,
+  .coord-stage-1 .uni,
+  .coord-stage-2 .coord-road,
+  .coord-stage-2 .coord-orbit ellipse,
+  .coord-stage-3 .coord-net line {
+    animation: none;
+  }
 }
 .about-body .about-stats {
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -141,17 +141,150 @@
       </section>
 
       <section class="ci-section ci-services" id="services">
-        <div class="ci-services__layout">
-          <div class="ci-services__intro">
-            <div class="ci-heading">
-              <div class="ci-heading__meta">
-                <span class="ci-heading__index">03</span>
-                <span class="ci-heading__eyebrow">CORE SERVICES</span>
-              </div>
-              <h2>核心业务</h2>
+        <div class="ci-services__head">
+          <div class="ci-heading">
+            <div class="ci-heading__meta">
+              <span class="ci-heading__index">03</span>
+              <span class="ci-heading__eyebrow">CORE SERVICES</span>
             </div>
-            <p class="ci-services__desc">围绕科技成果转化、载体运营与企业成长，三类服务覆盖科创源建设运营的关键环节，按顺序组合即可形成完整支撑体系。</p>
-            <a href="#contact" class="ci-services__cta">
+            <h2>核心业务</h2>
+          </div>
+          <p class="ci-services__desc">
+            围绕科技成果转化、载体运营与企业成长，三类服务覆盖科创源建设运营的关键环节，向下滚动查看完整支撑体系。
+          </p>
+        </div>
+
+        <div class="ci-story">
+          <div class="ci-story__media">
+            <div
+              class="ci-story__frame"
+              :style="tiltStyle"
+              @pointermove="onFrameMove"
+              @pointerleave="resetFrame"
+            >
+              <svg class="ci-story__defs" aria-hidden="true">
+                <defs>
+                  <pattern id="ciStoryGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0H0V32" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1" />
+                  </pattern>
+                  <linearGradient id="ciStoryBar" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#7dd3fc" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <!-- 01 科技成果转化 -->
+              <div class="ci-story__visual" :class="{ active: activeService === 0 }">
+                <svg viewBox="0 0 520 360" aria-hidden="true">
+                  <rect width="520" height="360" fill="url(#ciStoryGrid)" />
+                  <g>
+                    <rect x="64" y="112" width="124" height="132" rx="16" fill="rgba(56,189,248,0.07)" stroke="rgba(56,189,248,0.42)" />
+                    <path d="M100 150h52M104 150v44l22 22 22-22v-44" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    <circle cx="126" cy="196" r="3.6" fill="#38bdf8" />
+                    <text x="126" y="272" fill="#9db4cd" font-size="12" text-anchor="middle">高校实验室</text>
+                  </g>
+                  <g>
+                    <rect x="332" y="106" width="124" height="144" rx="16" fill="rgba(129,140,248,0.08)" stroke="rgba(129,140,248,0.45)" />
+                    <path d="M362 132h64M362 152h44M362 172h52" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+                    <rect x="362" y="192" width="64" height="32" rx="6" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.5)" />
+                    <text x="394" y="212" fill="#bae6fd" font-size="10.5" text-anchor="middle">成果转化</text>
+                    <text x="394" y="272" fill="#9db4cd" font-size="12" text-anchor="middle">企业与市场</text>
+                  </g>
+                  <path class="ci-flow" d="M212 178h96" stroke="#38bdf8" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round" fill="none" />
+                  <polygon points="308,178 296,172 296,184" fill="#38bdf8" />
+                  <g>
+                    <circle class="ci-pulse" cx="260" cy="86" r="9" fill="rgba(56,189,248,0.16)" stroke="#7dd3fc" stroke-width="1.4" />
+                    <circle cx="260" cy="86" r="3.2" fill="#7dd3fc" />
+                    <text x="260" y="62" fill="#bae6fd" font-size="11" font-weight="600" text-anchor="middle">校企双向发榜</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- 02 载体运营 -->
+              <div class="ci-story__visual" :class="{ active: activeService === 1 }">
+                <svg viewBox="0 0 520 360" aria-hidden="true">
+                  <rect width="520" height="360" fill="url(#ciStoryGrid)" />
+                  <ellipse cx="260" cy="286" rx="176" ry="46" fill="rgba(56,189,248,0.08)" />
+                  <!-- 德稻大师楼 -->
+                  <polygon points="152,196 210,226 210,146 152,116" fill="#7dd3fc" />
+                  <polygon points="210,226 276,190 276,110 210,146" fill="#0ea5e9" />
+                  <polygon points="152,116 210,146 276,110 218,80" fill="#e0f2fe" stroke="rgba(56,189,248,0.35)" />
+                  <g fill="rgba(255,255,255,0.72)">
+                    <rect x="222" y="128" width="10" height="8" rx="1.5" />
+                    <rect x="240" y="118" width="10" height="8" rx="1.5" />
+                    <rect x="258" y="108" width="10" height="8" rx="1.5" />
+                    <rect x="222" y="148" width="10" height="8" rx="1.5" />
+                  </g>
+                  <!-- 泰晤士创意设计产业源 -->
+                  <polygon points="286,214 330,238 330,174 286,150" fill="#a5b4fc" />
+                  <polygon points="330,238 384,210 384,146 330,174" fill="#6366f1" />
+                  <polygon points="286,150 330,174 384,146 340,122" fill="#e6e9ff" stroke="rgba(129,140,248,0.4)" />
+                  <!-- 定位点 -->
+                  <g>
+                    <circle class="ci-ping" cx="214" cy="80" r="5" fill="#38bdf8" />
+                    <path d="M218 80h30" stroke="rgba(56,189,248,0.6)" stroke-dasharray="3 4" />
+                    <text x="252" y="84" fill="#bae6fd" font-size="11.5" font-weight="600">德稻大师楼</text>
+                  </g>
+                  <g>
+                    <circle class="ci-ping" cx="384" cy="122" r="5" fill="#818cf8" />
+                    <path d="M388 122h10" stroke="rgba(129,140,248,0.6)" stroke-dasharray="3 4" />
+                    <text x="402" y="126" fill="#c7d2fe" font-size="11.5" font-weight="600" text-anchor="start">泰晤士创意设计产业源</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- 03 创新创业与企业服务 -->
+              <div class="ci-story__visual" :class="{ active: activeService === 2 }">
+                <svg viewBox="0 0 520 360" aria-hidden="true">
+                  <rect width="520" height="360" fill="url(#ciStoryGrid)" />
+                  <g>
+                    <line x1="96" y1="104" x2="428" y2="104" />
+                    <line x1="96" y1="156" x2="428" y2="156" />
+                    <line x1="96" y1="208" x2="428" y2="208" />
+                  </g>
+                  <g fill="url(#ciStoryBar)">
+                    <rect x="112" y="188" width="46" height="68" rx="7" />
+                    <rect x="192" y="158" width="46" height="98" rx="7" />
+                    <rect x="272" y="126" width="46" height="130" rx="7" />
+                    <rect x="352" y="84" width="46" height="172" rx="7" />
+                  </g>
+                  <polyline
+                    points="135,176 215,146 295,114 375,72"
+                    fill="none"
+                    stroke="#7dd3fc"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                  <g fill="#060d18" stroke="#7dd3fc" stroke-width="2">
+                    <circle cx="135" cy="176" r="4" />
+                    <circle cx="215" cy="146" r="4" />
+                    <circle cx="295" cy="114" r="4" />
+                    <circle cx="375" cy="72" r="4" />
+                  </g>
+                  <g font-size="11" fill="#9db4cd" text-anchor="middle">
+                    <text x="135" y="276">创业指导</text>
+                    <text x="215" y="276">融资支持</text>
+                    <text x="295" y="276">产业交流</text>
+                    <text x="375" y="276">市场营销</text>
+                  </g>
+                  <g>
+                    <circle class="ci-ping" cx="375" cy="52" r="8" fill="rgba(125,211,252,0.18)" stroke="#7dd3fc" stroke-width="1.4" />
+                    <circle cx="375" cy="52" r="3" fill="#7dd3fc" />
+                    <text x="375" y="30" fill="#bae6fd" font-size="11" font-weight="600" text-anchor="middle">企业快速成长</text>
+                  </g>
+                </svg>
+              </div>
+
+              <span class="ci-story__scan" aria-hidden="true"></span>
+              <span class="ci-story__badge">0{{ activeService + 1 }} / 03</span>
+              <div class="ci-story__meta">
+                <strong>{{ coreServices[activeService].kpi }}</strong>
+                <span>{{ coreServices[activeService].kpiLabel }}</span>
+              </div>
+            </div>
+
+            <a href="#contact" class="ci-services__cta ci-story__cta">
               咨询合作方案
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -159,72 +292,40 @@
             </a>
           </div>
 
-          <ol class="ci-services__list">
-            <li class="ci-service">
-              <a class="ci-service__link" href="#contact">
-                <span class="ci-service__index" aria-hidden="true">01</span>
-                <span class="ci-service__icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="7" width="18" height="13" rx="2" />
-                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" />
-                  </svg>
-                </span>
-                <div class="ci-service__body">
-                  <h3>科技成果转化服务</h3>
-                  <p>坚持用好“校企双向发榜”机制，搭建校企合作桥梁，加强与松江大学城各高校及重点企业的常态化沟通联系，深化校企地产业化合作，推动科技成果在松江高效转化、产业化。</p>
-                  <span class="ci-service__cta">
-                    咨询
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
+          <div class="ci-story__steps">
+            <article
+              v-for="(svc, i) in coreServices"
+              :key="svc.title"
+              class="ci-step"
+              :class="{ active: activeService === i }"
+            >
+              <span class="ci-step__index">{{ svc.index }}</span>
+              <span class="ci-step__icon">
+                <svg v-if="i === 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" />
+                </svg>
+                <svg v-else-if="i === 1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5" />
+                </svg>
+                <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 20h18" />
+                  <rect x="5" y="11" width="3.5" height="6" rx="1" />
+                  <rect x="10.25" y="6" width="3.5" height="11" rx="1" />
+                  <rect x="15.5" y="9" width="3.5" height="8" rx="1" />
+                </svg>
+              </span>
+              <h3>{{ svc.title }}</h3>
+              <p>{{ svc.desc }}</p>
+              <a href="#contact" class="ci-step__cta">
+                咨询
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
               </a>
-            </li>
-            <li class="ci-service">
-              <a class="ci-service__link" href="#contact">
-                <span class="ci-service__index" aria-hidden="true">02</span>
-                <span class="ci-service__icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5" />
-                  </svg>
-                </span>
-                <div class="ci-service__body">
-                  <h3>载体运营与空间服务</h3>
-                  <p>承担科创源载体运营、规划展示与公共服务管理，运营松江大学城科创源（上海视觉艺术学院德稻大师楼11层）与泰晤士创意设计产业源两处空间，为创新创业提供优质载体支撑。</p>
-                  <span class="ci-service__cta">
-                    咨询
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
-              </a>
-            </li>
-            <li class="ci-service">
-              <a class="ci-service__link" href="#contact">
-                <span class="ci-service__index" aria-hidden="true">03</span>
-                <span class="ci-service__icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 20h18" />
-                    <rect x="5" y="11" width="3.5" height="6" rx="1" />
-                    <rect x="10.25" y="6" width="3.5" height="11" rx="1" />
-                    <rect x="15.5" y="9" width="3.5" height="8" rx="1" />
-                  </svg>
-                </span>
-                <div class="ci-service__body">
-                  <h3>创新创业与企业服务</h3>
-                  <p>打造高校师生创新创业高地，提供创业指导、融资支持、产业交流、市场营销等多维度赋能，并统筹投融资运作，发挥资源汇聚与服务集成的“总窗口”作用，服务科技企业快速成长。</p>
-                  <span class="ci-service__cta">
-                    咨询
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
-              </a>
-            </li>
-          </ol>
+              <span class="ci-step__line" aria-hidden="true"></span>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -339,11 +440,97 @@
 </template>
 
 <script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
 import { useTheme } from '@/composables/useTheme'
 
 const { isDark } = useTheme()
 useSmoothScroll({ offset: 76 })
+
+const coreServices = [
+  {
+    index: '01',
+    title: '科技成果转化服务',
+    desc: '坚持用好“校企双向发榜”机制，搭建校企合作桥梁，加强与松江大学城各高校及重点企业的常态化沟通联系，深化校企地产业化合作，推动科技成果在松江高效转化、产业化。',
+    kpi: '12 所',
+    kpiLabel: '高校资源常态化联动'
+  },
+  {
+    index: '02',
+    title: '载体运营与空间服务',
+    desc: '承担科创源载体运营、规划展示与公共服务管理，运营松江大学城科创源（上海视觉艺术学院德稻大师楼11层）与泰晤士创意设计产业源两处空间，为创新创业提供优质载体支撑。',
+    kpi: '2 处',
+    kpiLabel: '双载体空间运营'
+  },
+  {
+    index: '03',
+    title: '创新创业与企业服务',
+    desc: '打造高校师生创新创业高地，提供创业指导、融资支持、产业交流、市场营销等多维度赋能，并统筹投融资运作，发挥资源汇聚与服务集成的“总窗口”作用，服务科技企业快速成长。',
+    kpi: '4 维',
+    kpiLabel: '创业赋能体系'
+  }
+]
+
+/* ===== 滚动叙事：右侧步骤进入视野时切换左侧视觉 ===== */
+const activeService = ref(0)
+let storyTicking = false
+
+function updateActiveService () {
+  const steps = document.querySelectorAll('.ci-step')
+  if (!steps.length) return
+  const nearBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8
+  if (nearBottom) {
+    activeService.value = steps.length - 1
+    return
+  }
+  const mid = window.innerHeight * 0.52
+  let next = 0
+  steps.forEach((el, i) => {
+    if (el.getBoundingClientRect().top <= mid) next = i
+  })
+  if (activeService.value !== next) activeService.value = next
+}
+
+function onStoryScroll () {
+  if (storyTicking) return
+  storyTicking = true
+  requestAnimationFrame(() => {
+    updateActiveService()
+    storyTicking = false
+  })
+}
+
+/* ===== 视觉卡：鼠标轻微 3D 倾斜 ===== */
+const tiltStyle = ref({})
+const reduceMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function onFrameMove (event) {
+  if (reduceMotion) return
+  const rect = event.currentTarget.getBoundingClientRect()
+  const x = (event.clientX - rect.left) / rect.width - 0.5
+  const y = (event.clientY - rect.top) / rect.height - 0.5
+  tiltStyle.value = {
+    transform: `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`
+  }
+}
+
+function resetFrame () {
+  tiltStyle.value = { transform: '' }
+}
+
+onMounted(() => {
+  updateActiveService()
+  window.addEventListener('scroll', onStoryScroll, { passive: true })
+  window.addEventListener('resize', onStoryScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onStoryScroll)
+  window.removeEventListener('resize', onStoryScroll)
+})
 </script>
 
 <style scoped>
@@ -359,7 +546,7 @@ useSmoothScroll({ offset: 76 })
   position: relative;
   min-height: 100vh;
   padding-top: var(--site-nav-h, 72px);
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #060d18;
   color: var(--ci-text);
   font-family: var(--ui-font);
@@ -690,7 +877,6 @@ main {
 }
 
 .ci-value,
-.ci-service,
 .ci-advantage {
   position: relative;
   min-width: 0;
@@ -701,7 +887,6 @@ main {
 }
 
 .ci-value::before,
-.ci-service::before,
 .ci-advantage::before {
   content: '';
   position: absolute;
@@ -713,7 +898,6 @@ main {
 }
 
 .ci-value:hover,
-.ci-service:hover,
 .ci-advantage:hover {
   transform: translateY(-2px);
   border-color: rgba(103, 232, 249, 0.45);
@@ -721,7 +905,6 @@ main {
 }
 
 .ci-value:hover::before,
-.ci-service:hover::before,
 .ci-advantage:hover::before {
   opacity: 1;
 }
@@ -733,7 +916,6 @@ main {
 }
 
 .ci-value > *,
-.ci-service__link,
 .ci-advantage > * {
   position: relative;
   z-index: 1;
@@ -804,22 +986,18 @@ main {
   scroll-margin-top: calc(var(--site-nav-h, 72px) + 16px);
 }
 
-.ci-services__layout {
-  display: grid;
-  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
-  gap: clamp(36px, 6vw, 76px);
+.ci-services__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
   max-width: 1180px;
-  margin: 0 auto;
-  align-items: start;
-}
-
-.ci-services__intro {
-  position: sticky;
-  top: calc(var(--site-nav-h, 72px) + 32px);
+  margin: 0 auto 40px;
 }
 
 .ci-services__desc {
-  margin: 22px 0 26px;
+  margin: 0;
+  max-width: 520px;
   color: var(--ci-muted);
   font-size: 13.5px;
   line-height: 1.95;
@@ -839,7 +1017,7 @@ main {
 }
 
 .ci-services__cta svg,
-.ci-service__cta svg,
+.ci-step__cta svg,
 .ci-contact__button svg,
 .ci-footer__back svg {
   width: 16px;
@@ -852,31 +1030,250 @@ main {
   color: var(--ci-heading);
 }
 
-.ci-services__list {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ci-service {
-  border-radius: 18px;
-}
-
-.ci-service__link {
+/* ===== 核心业务：滚动叙事 ===== */
+.ci-story {
   display: grid;
-  grid-template-columns: 42px 52px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 5vw, 68px);
+  max-width: 1180px;
+  margin: 0 auto;
   align-items: start;
-  padding: 26px;
-  color: inherit;
+}
+
+.ci-story__media {
+  position: sticky;
+  top: calc(var(--site-nav-h, 72px) + 28px);
+}
+
+.ci-story__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(15, 29, 49, 0.92), rgba(7, 15, 27, 0.78));
+  box-shadow: 0 30px 70px -40px rgba(2, 132, 199, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 320ms ease;
+  will-change: transform;
+}
+
+.ci-story__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.18), transparent 55%);
+  pointer-events: none;
+}
+
+.ci-story__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.ci-story__visual {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.ci-story__visual.active {
+  opacity: 1;
+  transform: none;
+}
+
+.ci-story__visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ci-flow {
+  animation: ciDash 1.6s linear infinite;
+}
+
+.ci-pulse,
+.ci-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ciPing 2.4s ease-out infinite;
+}
+
+@keyframes ciDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes ciPing {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1.15);
+  }
+}
+
+.ci-story__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -40%;
+  height: 38%;
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.1) 55%, transparent);
+  animation: ciScan 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ciScan {
+  0% {
+    transform: translateY(-30%);
+  }
+  100% {
+    transform: translateY(380%);
+  }
+}
+
+.ci-story__badge {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ci-sky);
+  background: rgba(7, 15, 27, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.ci-story__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 34px 22px 18px;
+  background: linear-gradient(180deg, transparent, rgba(6, 13, 24, 0.92) 60%);
+}
+
+.ci-story__meta strong {
+  font-size: 24px;
+  color: var(--ci-heading);
+}
+
+.ci-story__meta span {
+  font-size: 12px;
+  color: var(--ci-muted);
+}
+
+.ci-story__cta {
+  margin-top: 18px;
+}
+
+.ci-story__steps {
+  display: flex;
+  flex-direction: column;
+  padding: 4vh 0;
+}
+
+.ci-step {
+  position: relative;
+  display: flex;
+  min-height: 52vh;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 0 16px 30px;
+  border-left: 1px solid rgba(56, 189, 248, 0.14);
+  opacity: 0.34;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ci-step.active {
+  opacity: 1;
+  transform: none;
+}
+
+.ci-step__index {
+  margin-bottom: 14px;
+  color: var(--ci-sky);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.ci-step__icon {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.07);
+  color: var(--ci-sky);
+}
+
+.ci-step__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ci-step h3 {
+  margin: 0 0 12px;
+  color: var(--ci-heading);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.25;
+}
+
+.ci-step p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--ci-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.ci-step__cta {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: var(--ci-sky);
+  font-size: 12px;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.ci-service__link:focus-visible,
+.ci-step__cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 220ms ease;
+}
+
+.ci-step.active .ci-step__cta:hover svg,
+.ci-step__cta:hover svg {
+  transform: translateX(4px);
+}
+
+.ci-step__cta:focus-visible,
 .ci-services__cta:focus-visible,
 .ci-contact__button:focus-visible,
 .ci-footer__back a:focus-visible {
@@ -884,65 +1281,29 @@ main {
   outline-offset: 5px;
 }
 
-.ci-service__index {
-  padding-top: 5px;
-  color: rgba(125, 211, 252, 0.48);
-  font-size: 22px;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
+.ci-step__line {
+  position: absolute;
+  left: -1px;
+  top: 40%;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #7dd3fc, #0284c7);
+  transition: top 0.55s ease, height 0.55s ease;
 }
 
-.ci-service__icon {
-  display: inline-flex;
-  width: 52px;
-  height: 52px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 14px;
-  background: rgba(56, 189, 248, 0.07);
-  color: var(--ci-sky);
+.ci-step.active .ci-step__line {
+  top: 16%;
+  height: 68%;
 }
 
-.ci-service__icon svg {
-  width: 25px;
-  height: 25px;
-}
-
-.ci-service__body {
-  min-width: 0;
-}
-
-.ci-service h3 {
-  margin: 0 0 10px;
-  font-size: 18px;
-  transition: color 220ms ease;
-}
-
-.ci-service:hover h3 {
-  color: var(--ci-sky);
-}
-
-.ci-service__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 16px;
-  color: var(--ci-sky);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ci-service__cta svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 220ms ease;
-}
-
-.ci-service:hover .ci-service__cta svg {
-  transform: translateX(4px);
+@media (prefers-reduced-motion: reduce) {
+  .ci-flow,
+  .ci-pulse,
+  .ci-ping,
+  .ci-story__scan {
+    animation: none;
+  }
 }
 
 .ci-advantages__grid {
@@ -1172,22 +1533,47 @@ main {
 }
 
 .theme-light .ci-value,
-.theme-light .ci-service,
 .theme-light .ci-advantage {
   box-shadow: 0 12px 30px -28px rgba(20, 75, 120, 0.45);
 }
 
 .theme-light .ci-value:hover,
-.theme-light .ci-service:hover,
 .theme-light .ci-advantage:hover {
   border-color: rgba(14, 116, 178, 0.42);
   box-shadow: 0 18px 40px -28px rgba(14, 116, 178, 0.48), 0 0 22px -16px rgba(14, 116, 178, 0.35);
 }
 
 .theme-light .ci-value__number,
-.theme-light .ci-advantage__number,
-.theme-light .ci-service__index {
+.theme-light .ci-advantage__number {
   color: rgba(9, 106, 166, 0.58);
+}
+
+.theme-light .ci-story__frame {
+  background: linear-gradient(160deg, #101f36, #071527);
+  border-color: rgba(56, 189, 248, 0.24);
+  box-shadow: 0 30px 70px -42px rgba(2, 132, 199, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.theme-light .ci-story__badge {
+  background: rgba(7, 15, 27, 0.72);
+  border-color: rgba(56, 189, 248, 0.24);
+  color: #7dd3fc;
+}
+
+.theme-light .ci-story__meta {
+  background: linear-gradient(180deg, transparent, rgba(6, 13, 24, 0.92) 60%);
+}
+
+.theme-light .ci-story__meta strong {
+  color: #f3f8ff;
+}
+
+.theme-light .ci-story__meta span {
+  color: #9db4cd;
+}
+
+.theme-light .ci-story__scan {
+  opacity: 0.5;
 }
 
 .theme-light .ci-footer {
@@ -1207,26 +1593,44 @@ main {
     display: none;
   }
 
-  .ci-services__layout {
-    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  .ci-story {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 34px;
   }
 }
 
 @media (max-width: 900px) {
   .ci-about__layout,
-  .ci-services__layout {
+  .ci-story {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
   .ci-about .ci-heading,
-  .ci-services__intro {
+  .ci-story__media {
     position: static;
   }
 
-  .ci-services__intro {
-    max-width: 680px;
+  .ci-services__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ci-story__steps {
+    padding: 0;
+    gap: 18px;
+  }
+
+  .ci-step {
+    min-height: 0;
+    padding: 20px 0 20px 24px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ci-step__line {
+    display: none;
   }
 
   .ci-heading--row {
@@ -1308,20 +1712,6 @@ main {
     padding: 18px;
   }
 
-  .ci-service__link {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 14px;
-    padding: 22px 18px;
-  }
-
-  .ci-service__icon {
-    display: none;
-  }
-
-  .ci-service__body {
-    grid-column: 2;
-  }
-
   .ci-contact__button {
     width: 100%;
   }
@@ -1329,10 +1719,11 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .ci-value,
-  .ci-service,
   .ci-advantage,
   .ci-services__cta,
-  .ci-service__cta svg,
+  .ci-step,
+  .ci-step__line,
+  .ci-story__visual,
   .ci-contact__button,
   .ci-footer__back a {
     transition: none;
